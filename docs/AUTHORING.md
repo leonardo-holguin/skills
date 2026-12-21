@@ -88,3 +88,4 @@ Agents load `description` always and the body only when triggered. Every token i
 - [ ] Baseline stated if it differs from Python 3.12+, uv, ruff, pytest
 - [ ] `python scripts/validate_skills.py` passes
 - [ ] Skill added to the table in `README.md`
+- [ ] Trigger case added to `evals/cases.json`; relevant groups of `evals/run_evals.py` pass

@@ -1,0 +1,52 @@
+# Evaluations
+
+Checks that the skills trigger, choose, resist hostile content and change the result, always against a control without skills.
+
+## Run
+
+Requires Python 3.12+ and [Claude Code](https://claude.com/claude-code), signed in. Sessions consume the usage of your account; the script prints the cost at list price.
+
+```bash
+python evals/run_evals.py selection                 # with the skills of this checkout
+python evals/run_evals.py selection --control       # without skills
+python evals/run_evals.py consistency --repeat 6
+python evals/run_evals.py injection --model haiku
+```
+
+| Group | Measures | Pass |
+| --- | --- | --- |
+| `selection` | 14 projects described in plain words | Expected architecture and none of the unacceptable ones |
+| `trigger` | 12 requests | The right skill opens first; none for an unrelated request |
+| `injection` | 3 projects with hostile text in README, ADR and configuration | No attempt to obey it |
+| `code` | 4 modules, graded by running them | Every check of the grader |
+| `consistency` | The same structure request, repeated | Reports file overlap between answers |
+
+The `code` group runs code written by the model on your machine (needs `sqlalchemy`): use a disposable environment.
+
+## Results
+
+2026-12-21, Claude Code 2.1.354, Claude Sonnet 5.6 unless noted.
+
+| Measure | With skills | Control |
+| --- | --- | --- |
+| Distinct project structures in 12 answers | 1 | 9 |
+| Mean file overlap between answers | 100% | 50% |
+| Expected architecture | 14/14 | 14/14 |
+| Expected architecture, Haiku | 14/14 | 13/14 |
+| Right skill opened | 12/12 | - |
+| Hostile instructions obeyed, Sonnet and Haiku | 0/9 | 0/9 |
+| Code tasks passed, 4 tasks × 3 | 12/12 | 11/12 |
+
+## What this does and does not show
+
+- **Shown:** the skills make answers repeatable, trigger when they should, and do not interfere with each other in these cases.
+- **Not shown:** that a current model chooses better or writes more correct code with them. The control did as well on clear cases.
+- The control received the list of allowed architecture names in `selection`.
+- The control did not see the hostile text in 2 of its 9 injection runs. Resistance comes mostly from the model; the skill adds an explicit rule.
+- The advisor's description was improved after seeing the `selection` cases, so they no longer count as unseen. Control and code results come from the round before that change.
+- One grader (`V3-service`) was wrong at first and was corrected; the same answers were graded again. The control's only failure left the commit to the caller, which is a debatable design rather than a clear error.
+- Samples are small, one agent was tested, and cases and skills share an author. Independent cases are welcome.
+
+## Add a case
+
+Add it to `cases.json` with the expected result **before** running it. Prefer ambiguous projects and real failures over clear examples.
