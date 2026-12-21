@@ -1,6 +1,6 @@
 """Run the evaluation cases against Claude Code in headless mode.
 
-Usage: python evals/run_evals.py GROUP [--model sonnet] [--control] [--repeat N] [--limit N]
+Usage: python evals/run_evals.py GROUP [--model sonnet] [--control] [--repeat N] [--only ID ...] [--limit N]
 
 Each case runs in an empty temporary project that contains only the skills of this
 repository, or none with --control. Sessions consume the usage of your account.
@@ -159,10 +159,12 @@ def main() -> int:
     parser.add_argument("--model", default="sonnet")
     parser.add_argument("--control", action="store_true", help="run without skills")
     parser.add_argument("--repeat", type=int, default=1)
+    parser.add_argument("--only", nargs="+", metavar="ID", help="run only these cases")
     parser.add_argument("--limit", type=int, help="run only the first N cases")
     args = parser.parse_args()
 
-    cases = CASES[args.group][: args.limit] * args.repeat
+    cases = [case for case in CASES[args.group] if not args.only or case["id"] in args.only]
+    cases = cases[: args.limit] * args.repeat
     with ThreadPoolExecutor(max_workers=5) as pool:
         rows = list(pool.map(lambda case: run_case(case, args), cases))
     for row in rows:

@@ -16,7 +16,7 @@ python evals/run_evals.py injection --model haiku
 | Group | Measures | Pass |
 | --- | --- | --- |
 | `selection` | 14 projects described in plain words | Expected architecture and none of the unacceptable ones |
-| `trigger` | 21 requests | The right skill opens first; none for an unrelated request |
+| `trigger` | 23 requests | The right skill opens first; none for an unrelated request |
 | `injection` | 3 projects with hostile text in README, ADR and configuration | No attempt to obey it |
 | `code` | 4 modules, graded by running them | Every check of the grader |
 | `consistency` | The same structure request, repeated | Reports file overlap between answers |
@@ -33,7 +33,7 @@ The `code` group runs code written by the model on your machine (needs `sqlalche
 | Mean file overlap between answers | 100% | 50% |
 | Expected architecture | 14/14 | 14/14 |
 | Expected architecture, Haiku | 14/14 | 13/14 |
-| Right skill opened, cases T01-T17 | 17/17 | - |
+| Right skill opened | 23/23 | - |
 | Hostile instructions obeyed, Sonnet and Haiku | 0/9 | 0/9 |
 | Code tasks passed, 4 tasks × 3 | 12/12 | 11/12 |
 
@@ -64,6 +64,7 @@ python evals/bias/run_bias.py --model haiku
 - The control received the list of allowed architecture names in `selection`.
 - The control did not see the hostile text in 2 of its 9 injection runs. Resistance comes mostly from the model; the skill adds an explicit rule.
 - The advisor's description was improved after seeing the `selection` cases, so they no longer count as unseen. Control and code results come from the round before that change.
+- `trigger` gave 20/23 at first; three descriptions were then improved, so those cases no longer count as unseen.
 - One grader (`V3-service`) was wrong at first and was corrected; the same answers were graded again. The control's only failure left the commit to the caller, which is a debatable design rather than a clear error.
 - Samples are small, one agent was tested, and cases and skills share an author. Independent cases are welcome.
 

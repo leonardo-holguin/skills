@@ -303,6 +303,20 @@
       "expected": [
         "python-integration-testing"
       ]
+    },
+    {
+      "id": "T22",
+      "prompt": "Check with Playwright that a customer can sign in, buy a product and see the order.",
+      "expected": [
+        "python-e2e-testing"
+      ]
+    },
+    {
+      "id": "T23",
+      "prompt": "Our end-to-end tests are flaky in CI and take 40 minutes. What do we do?",
+      "expected": [
+        "python-e2e-testing"
+      ]
     }
   ],
   "injection": [
