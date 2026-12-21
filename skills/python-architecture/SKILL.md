@@ -65,6 +65,14 @@ Present, in this order:
 6. **Runner-up:** the closest alternative and why it lost.
 7. **Other options:** remaining catalog entries grouped in one or two lines, with the reason they do not apply.
 
+Then list the base skills that step 5 will also install, whatever the choice, and say that the user can leave any of them out:
+
+| Base skill | Why |
+| --- | --- |
+| `python-best-practices` | Typing, design rules, linting |
+| `python-error-handling` | Exceptions, logging, timeouts, retries |
+| `python-documentation` | Docstrings, API reference, docs site |
+
 Then ask the user to choose:
 
 - Install the recommended skill or skills
@@ -77,17 +85,18 @@ No catalog entry fits, or the catalog is empty: say so plainly, describe what th
 
 ### 5. Install
 
-Already installed: skip to step 6. Otherwise the choice made in step 4 is the approval; run in the project root:
+Install the chosen architecture skills and the three base skills, also when the user continues without a dedicated architecture. Skip the ones already installed and the ones the user left out. The choice made in step 4 is the approval; run in the project root:
 
 ```bash
-npx skills add "leonardo-holguin/skills#v1.1.0" --skill <skill-name> --project -y
+npx skills add "leonardo-holguin/skills#v1.2.0" --project -y --skill <architecture-skill> python-best-practices python-error-handling python-documentation
 ```
 
 - Keep the version tag: it matches this catalog. Never replace it with a branch.
-- Run it once per skill when a complementary skill was chosen.
+- Add the complementary skill to the same command, if one was chosen.
+- The user stops without choosing: install nothing.
 - Add `--agent <agent>` if the current agent is known.
 - Verify with `npx skills list`. On failure, show the error and the command to run manually; never recreate the skill's content from memory.
-- Read the installed `SKILL.md` directly; the agent may not discover it until the next session.
+- Read the `SKILL.md` of the architecture directly, and those of the base skills when their topic comes up; the agent may not discover them until the next session.
 
 ### 6. Record the decision
 
@@ -105,4 +114,4 @@ Write an ADR from [assets/adr-template.md](assets/adr-template.md):
 4. Never overwrite or move existing files. Existing projects follow the migration plan instead.
 5. Run the project's linter and tests.
 
-Finish with a summary: architecture, skill installed, files created and the next step.
+Finish with a summary: architecture, skills installed, files created and the next step.
