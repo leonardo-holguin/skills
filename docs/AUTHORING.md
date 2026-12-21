@@ -1,0 +1,77 @@
+# Authoring Guide
+
+Rules for creating and editing skills in this repository. Follows the [Agent Skills specification](https://agentskills.io/specification).
+
+## Language
+
+Everything in the repository is written in English.
+
+## Naming
+
+| Kind | Pattern | Example |
+| --- | --- | --- |
+| Agnostic | `python-<topic>` | `python-testing`, `python-typing` |
+| Framework-specific | `python-<framework>-<topic>` | `python-fastapi-routing`, `python-django-models` |
+| Architecture | `python-<architecture>-architecture` | `python-hexagonal-architecture` |
+| Architecture-specific topic | `python-<architecture>-<topic>` | `python-hexagonal-ports`, `python-clean-architecture-use-cases` |
+
+- Lowercase letters, digits and single hyphens only. Max 64 characters.
+- Folder name must equal the `name` field.
+- Name the framework/architecture only when the rules depend on it.
+
+## Structure
+
+```
+skills/python-<name>/
+├── SKILL.md        # Required. Frontmatter + instructions
+├── references/     # Optional. Detailed docs loaded on demand
+├── scripts/        # Optional. Executable helpers
+└── assets/         # Optional. Templates, static files
+```
+
+Start from [templates/SKILL.template.md](../templates/SKILL.template.md).
+
+## Frontmatter
+
+| Field | Required | Rule |
+| --- | --- | --- |
+| `name` | Yes | See Naming |
+| `description` | Yes | Max 1024 chars. States what the skill does **and** when to use it (trigger keywords) |
+| `license` | No | `MIT` |
+| `metadata` | No | `scope` (`agnostic`, `framework`, `architecture`), `framework`/`architecture`, `python` |
+| `compatibility` | No | Max 500 chars. Only if the skill needs specific tools or environment |
+
+Do not use provider-specific fields; skills must work on every agent.
+
+## Writing rules
+
+Agents load `description` always and the body only when triggered. Every token in the body costs context.
+
+1. **Description is the trigger.** Format: `<What it does>. Use when <situations, keywords>.`
+2. **Rules, not prose.** Imperative bullets. One rule per line. No introductions, history or motivation unless it changes behavior.
+3. **Only what the model does not already know.** Skip generic Python knowledge; encode project conventions, decisions and pitfalls.
+4. **Be testable.** Prefer "Use `pathlib.Path`, never `os.path`" over "Prefer modern path handling".
+5. **Short examples.** Minimal correct/incorrect pairs only when a rule is ambiguous.
+6. **Keep `SKILL.md` under 500 lines** (target < 200). Move detail to `references/` and say when to load it.
+7. **One level of references.** Link files directly from `SKILL.md`; avoid nested chains.
+8. **Relative paths** with forward slashes.
+9. **Self-contained.** Skills are installed individually; never reference other skills or repo files outside the skill folder. Exception: `python-architecture` names the skills in its catalog.
+10. **Provider-neutral.** No agent-specific tool names or syntax; describe actions generically ("run the tests", "read the file").
+
+## Architecture skills
+
+`python-architecture` recommends and installs the skills listed in [its catalog](../skills/python-architecture/references/catalog.md). When adding, renaming or removing a `python-<architecture>-architecture` skill:
+
+- Update its catalog row in the same change; the validator fails if folders and catalog differ.
+- Place the row in the group of the question it answers, and add a case and its closest alternative to `references/selection.md` and `references/questions.md`.
+- Write "Best for" and "Avoid when" as conditions the advisor's questions can answer.
+- Include the initial folder structure in the skill; the advisor scaffolds from it.
+
+## Checklist
+
+- [ ] Name follows the pattern and matches the folder
+- [ ] Description says what + when
+- [ ] Body is rules-first, no filler
+- [ ] Baseline stated if it differs from Python 3.12+, uv, ruff, pytest
+- [ ] `python scripts/validate_skills.py` passes
+- [ ] Skill added to the table in `README.md`

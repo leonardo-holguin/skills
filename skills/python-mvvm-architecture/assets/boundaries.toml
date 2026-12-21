@@ -1,0 +1,26 @@
+# Merge into pyproject.toml. Replace "notes" with the project's import package.
+# Run `uv run lint-imports` and `uv run ruff check`, locally and in CI.
+
+[tool.importlinter]
+root_package = "notes"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Views use view models, view models use the model"
+type = "layers"
+layers = ["notes.views", "notes.viewmodels", "notes.model"]
+
+[[tool.importlinter.contracts]]
+name = "The model does not know the GUI toolkit"
+type = "forbidden"
+source_modules = ["notes.model"]
+forbidden_modules = ["PySide6"]
+
+# import-linter cannot target submodules of external packages, so Ruff does it.
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"PySide6.QtWidgets".msg = "Widgets belong in views/"
+"PySide6.QtGui".msg = "GUI types belong in views/"
+
+[tool.ruff.lint.per-file-ignores]
+"src/notes/{views/**,main.py}" = ["TID251"]
+"tests/**/*.py" = ["TID251"]

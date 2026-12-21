@@ -1,0 +1,152 @@
+"""Validate every skills/*/SKILL.md against the Agent Skills spec and repo rules.
+
+Usage: python scripts/validate_skills.py [skills_dir]
+Exit code 1 if any error is found. Standard library only.
+"""
+
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+NAME_RE = re.compile(r"^python-[a-z0-9]+(?:-[a-z0-9]+)*$")
+ALLOWED_FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
+SCOPES = {"agnostic", "framework", "architecture"}
+ARCHITECTURE_RE = re.compile(r"^python-[a-z0-9-]+-architecture$")
+CATALOG_ROW_RE = re.compile(r"^\|\s*`?(python-[a-z0-9-]+)`?\s*\|", re.MULTILINE)
+CATALOG = Path("python-architecture/references/catalog.md")
+MAX_NAME = 64
+MAX_DESCRIPTION = 1024
+MAX_COMPATIBILITY = 500
+MAX_LINES = 500
+WARN_LINES = 200
+
+
+def parse_frontmatter(text: str) -> tuple[dict[str, str], dict[str, str], str] | None:
+    """Return (top-level fields, metadata fields, body) or None if missing."""
+    match = re.match(r"^---\r?\n(.*?)\r?\n---\r?\n?(.*)$", text, re.DOTALL)
+    if not match:
+        return None
+    raw, body = match.groups()
+    fields: dict[str, str] = {}
+    metadata: dict[str, str] = {}
+    current: str | None = None
+    for line in raw.splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if not line[0].isspace():
+            key, _, value = line.partition(":")
+            current = key.strip()
+            fields[current] = value.strip()
+        elif current == "metadata":
+            key, _, value = line.strip().partition(":")
+            metadata[key.strip()] = value.strip().strip("\"'")
+        elif current:  # continuation of a folded/multi-line value
+            fields[current] = f"{fields[current]} {line.strip()}".strip()
+    for key, value in fields.items():
+        if value[:1] in {">", "|"}:
+            value = value[1:].lstrip("+-").strip()
+        fields[key] = value.strip("\"'")
+    return fields, metadata, body
+
+
+def validate(skill_dir: Path) -> tuple[list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    skill_file = skill_dir / "SKILL.md"
+    if not skill_file.is_file():
+        return ["missing SKILL.md"], warnings
+
+    text = skill_file.read_text(encoding="utf-8")
+    parsed = parse_frontmatter(text)
+    if parsed is None:
+        return ["missing or malformed YAML frontmatter"], warnings
+    fields, metadata, body = parsed
+
+    if unknown := set(fields) - ALLOWED_FIELDS:
+        errors.append(f"unknown frontmatter fields: {', '.join(sorted(unknown))}")
+
+    name = fields.get("name", "")
+    if not name:
+        errors.append("'name' is required")
+    else:
+        if not NAME_RE.match(name):
+            errors.append(f"name '{name}' must match python-<lowercase-hyphenated>")
+        if len(name) > MAX_NAME:
+            errors.append(f"name exceeds {MAX_NAME} chars")
+        if name != skill_dir.name:
+            errors.append(f"name '{name}' must equal folder '{skill_dir.name}'")
+
+    description = fields.get("description", "")
+    if not description:
+        errors.append("'description' is required")
+    elif len(description) > MAX_DESCRIPTION:
+        errors.append(f"description exceeds {MAX_DESCRIPTION} chars")
+    elif "use when" not in description.lower():
+        warnings.append("description should state when to use it ('Use when ...')")
+
+    if len(fields.get("compatibility", "")) > MAX_COMPATIBILITY:
+        errors.append(f"compatibility exceeds {MAX_COMPATIBILITY} chars")
+
+    scope = metadata.get("scope")
+    if scope and scope not in SCOPES:
+        errors.append(f"metadata.scope must be one of {sorted(SCOPES)}")
+    if scope in {"framework", "architecture"} and scope not in metadata:
+        errors.append(f"metadata.{scope} is required when scope is '{scope}'")
+
+    lines = len(body.splitlines())
+    if lines > MAX_LINES:
+        errors.append(f"body has {lines} lines (max {MAX_LINES}); move detail to references/")
+    elif lines > WARN_LINES:
+        warnings.append(f"body has {lines} lines (target < {WARN_LINES})")
+
+    for link in re.findall(r"\]\(([^)#]+)\)", body):
+        if not re.match(r"^[a-z]+://", link) and not (skill_dir / link).exists():
+            errors.append(f"broken relative link: {link}")
+
+    return errors, warnings
+
+
+def validate_catalog(root: Path, names: set[str]) -> list[str]:
+    """Check that the architecture catalog lists exactly the existing architecture skills."""
+    catalog = root / CATALOG
+    if not catalog.is_file():
+        return []
+    listed = set(CATALOG_ROW_RE.findall(catalog.read_text(encoding="utf-8")))
+    existing = {name for name in names if ARCHITECTURE_RE.match(name)}
+    errors = [f"{name} is missing from the catalog" for name in sorted(existing - listed)]
+    errors += [f"{name} is listed but is not an architecture skill here" for name in sorted(listed - existing)]
+    return errors
+
+
+def main() -> int:
+    root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "skills"
+    skill_dirs = sorted(p for p in root.iterdir() if p.is_dir())
+    if not skill_dirs:
+        print("No skills found.")
+        return 0
+
+    failed = False
+    for skill_dir in skill_dirs:
+        errors, warnings = validate(skill_dir)
+        status = "FAIL" if errors else "OK"
+        print(f"[{status}] {skill_dir.name}")
+        for msg in errors:
+            print(f"  error: {msg}")
+        for msg in warnings:
+            print(f"  warning: {msg}")
+        failed |= bool(errors)
+
+    if catalog_errors := validate_catalog(root, {p.name for p in skill_dirs}):
+        failed = True
+        print("[FAIL] architecture catalog")
+        for msg in catalog_errors:
+            print(f"  error: {msg}")
+
+    print(f"\n{len(skill_dirs)} skill(s) checked.")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

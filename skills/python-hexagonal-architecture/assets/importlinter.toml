@@ -1,0 +1,23 @@
+# Merge into pyproject.toml. Replace "shop" with the project's import package.
+# Run with `uv run lint-imports`, locally and in CI.
+
+[tool.importlinter]
+root_package = "shop"
+
+[[tool.importlinter.contracts]]
+name = "Dependencies point inward"
+type = "layers"
+layers = [
+    "shop.bootstrap",
+    "shop.adapters",
+    "shop.application",
+    "shop.domain",
+]
+
+[[tool.importlinter.contracts]]
+name = "Adapters do not import each other"
+type = "independence"
+modules = [
+    "shop.adapters.inbound.*",
+    "shop.adapters.outbound.*",
+]

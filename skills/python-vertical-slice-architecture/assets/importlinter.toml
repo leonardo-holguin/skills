@@ -1,0 +1,15 @@
+# Merge into pyproject.toml. Replace "shop" with the project's import package.
+# Run with `uv run lint-imports`, locally and in CI.
+
+[tool.importlinter]
+root_package = "shop"
+
+[[tool.importlinter.contracts]]
+name = "Slices do not import each other"
+type = "independence"
+modules = ["shop.features.*.*"] # features/<area>/<action>
+
+[[tool.importlinter.contracts]]
+name = "Shared code knows no slice"
+type = "layers"
+layers = ["shop.main", "shop.features", "shop.db"]

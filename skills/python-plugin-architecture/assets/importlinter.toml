@@ -1,0 +1,23 @@
+# Merge into pyproject.toml. Replace "reporter" with the project's import package.
+# Run with `uv run lint-imports`, locally and in CI.
+
+[tool.importlinter]
+root_package = "reporter"
+
+[[tool.importlinter.contracts]]
+name = "The public contract depends on nothing else"
+type = "forbidden"
+source_modules = ["reporter.api"]
+forbidden_modules = ["reporter.plugins", "reporter.csv_exporter"]
+
+[[tool.importlinter.contracts]]
+name = "Built-in plugins use only the public contract"
+type = "forbidden"
+source_modules = ["reporter.csv_exporter"]
+forbidden_modules = ["reporter.plugins"]
+
+[[tool.importlinter.contracts]]
+name = "The core does not know concrete plugins"
+type = "forbidden"
+source_modules = ["reporter.plugins"]
+forbidden_modules = ["reporter.csv_exporter"]

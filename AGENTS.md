@@ -1,0 +1,10 @@
+# AGENTS.md
+
+Repository of Python Agent Skills distributed via `npx skills`.
+
+- All content in English.
+- Skills live in `skills/<name>/SKILL.md`; nothing else in `skills/`.
+- Follow [docs/AUTHORING.md](docs/AUTHORING.md) for naming, frontmatter and writing rules.
+- New skills start from [templates/SKILL.template.md](templates/SKILL.template.md).
+- Optimize skill text for tokens: rules over prose, no filler.
+- After any skill change: run `python scripts/validate_skills.py` and update the table in `README.md`.

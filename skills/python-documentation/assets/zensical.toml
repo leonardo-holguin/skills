@@ -1,0 +1,45 @@
+# Zensical config. Replace <...> placeholders; keep the api-nav markers.
+[project]
+site_name = "<Project Name>"
+site_description = "<One-line description>"
+site_url = "<https://user.github.io/repo/>"
+repo_url = "<https://github.com/user/repo>"
+docs_dir = "docs"
+nav = [
+  { "Home" = "index.md" },
+  # Add guide pages here only if they exist (getting-started.md, configuration.md, ...)
+  { "API Reference" = [
+    # api-nav:start
+    # api-nav:end
+  ] },
+]
+
+[project.theme]
+features = [
+  "content.code.copy",
+  "navigation.indexes",
+  "navigation.sections",
+  "search.highlight",
+]
+
+[project.markdown_extensions.pymdownx.superfences]
+custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+
+[project.plugins.mkdocstrings.handlers.python]
+paths = ["src"]  # Use ["."] for flat layouts
+
+[project.plugins.mkdocstrings.handlers.python.options]
+docstring_style = "google"  # Parses Args/Returns/Raises sections
+filters = ["!^_"]           # Public API only; override per page for internals
+members_order = "source"
+separate_signature = true
+show_root_heading = true
+show_signature_annotations = true
+show_source = false
+signature_crossrefs = true
+
+[project.plugins.llmstxt]
+markdown_description = "<One-paragraph project summary for LLMs>"
+sections = { "API Reference" = ["reference/**/*.md"] }

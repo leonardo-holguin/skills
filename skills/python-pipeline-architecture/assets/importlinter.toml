@@ -1,0 +1,14 @@
+# Merge into pyproject.toml. Replace "sales" with the project's import package.
+# Run with `uv run lint-imports`, locally and in CI.
+
+[tool.importlinter]
+root_package = "sales"
+
+[[tool.importlinter.contracts]]
+name = "Steps do not know each other; only the pipeline connects them"
+type = "layers"
+layers = [
+    "sales.pipeline",
+    "sales.extract | sales.transform | sales.load",
+    "sales.records",
+]

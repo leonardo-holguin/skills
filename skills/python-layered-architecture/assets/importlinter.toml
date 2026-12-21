@@ -1,0 +1,30 @@
+# Merge into pyproject.toml. Replace "shop" with the project's import package.
+# Run with `uv run lint-imports`, locally and in CI.
+
+[tool.importlinter]
+root_package = "shop"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Layers only import downward"
+type = "layers"
+layers = [
+    "shop.main",
+    "shop.api",
+    "shop.services",
+    "shop.db | (shop.clients)", # Parentheses: optional layer
+    "(shop.config)",
+]
+
+[[tool.importlinter.contracts]]
+name = "Services and data do not know the web framework"
+type = "forbidden"
+source_modules = ["shop.services", "shop.db"]
+forbidden_modules = ["fastapi", "starlette"]
+
+[[tool.importlinter.contracts]]
+name = "Routes do not build queries or touch models"
+type = "forbidden"
+source_modules = ["shop.api.routes"]
+forbidden_modules = ["sqlalchemy", "shop.db.models"]
+allow_indirect_imports = true

@@ -1,0 +1,38 @@
+# Merge into pyproject.toml. Replace "shop" and the module names.
+# Run with `uv run lint-imports`, locally and in CI.
+
+[tool.importlinter]
+root_package = "shop"
+
+[[tool.importlinter.contracts]]
+name = "Shared code knows no module"
+type = "layers"
+layers = ["shop.main", "shop.modules", "shop.shared"]
+
+# Declared dependencies between modules: upper may import lower.
+# Use "a | b" for modules that must not know each other.
+[[tool.importlinter.contracts]]
+name = "Modules depend on each other in one direction"
+type = "layers"
+containers = ["shop.modules"]
+layers = ["billing", "orders", "catalog"]
+exhaustive = true # Fails when a new module is not declared here
+
+# One contract per module: only the module itself and main reach its internals.
+[[tool.importlinter.contracts]]
+name = "Catalog internals are private"
+type = "protected"
+protected_modules = ["shop.modules.catalog.internal"]
+allowed_importers = ["shop.modules.catalog", "shop.main"]
+
+[[tool.importlinter.contracts]]
+name = "Orders internals are private"
+type = "protected"
+protected_modules = ["shop.modules.orders.internal"]
+allowed_importers = ["shop.modules.orders", "shop.main"]
+
+[[tool.importlinter.contracts]]
+name = "Billing internals are private"
+type = "protected"
+protected_modules = ["shop.modules.billing.internal"]
+allowed_importers = ["shop.modules.billing", "shop.main"]
