@@ -39,7 +39,9 @@ Generate documentation where docstrings are the single source of API truth and h
 
 ## Docstring Requirements
 
-mkdocstrings parses `docstring_style = "google"`. Docstrings must use these sections when applicable: `Args:`, `Returns:`, `Yields:`, `Raises:`, `Attributes:`, `Examples:`. Examples use `>>>` doctest syntax and must pass.
+Set `docstring_style` in `zensical.toml` to the style the project already uses: `google`, `numpy` or `sphinx`. Never convert existing docstrings only to match the template. Mixed styles: use the most common one and report the rest.
+
+No style yet: `google`. Docstrings then use these sections when applicable: `Args:`, `Returns:`, `Yields:`, `Raises:`, `Attributes:`, `Examples:`. Examples use `>>>` doctest syntax and must pass.
 
 ## Workflow
 

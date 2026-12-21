@@ -31,7 +31,7 @@ custom_fences = [
 paths = ["src"]  # Use ["."] for flat layouts
 
 [project.plugins.mkdocstrings.handlers.python.options]
-docstring_style = "google"  # Parses Args/Returns/Raises sections
+docstring_style = "google"  # Or "numpy" / "sphinx": match the existing docstrings
 filters = ["!^_"]           # Public API only; override per page for internals
 members_order = "source"
 separate_signature = true

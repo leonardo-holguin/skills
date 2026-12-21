@@ -37,7 +37,7 @@ Set globally in `[project.plugins.mkdocstrings.handlers.python.options]` or per 
 
 | Option | Default in template | Purpose |
 | --- | --- | --- |
-| `docstring_style` | `google` | Parse `Args:`/`Returns:`/`Raises:` sections |
+| `docstring_style` | `google` | Docstring format to parse: `google`, `numpy` or `sphinx` |
 | `filters` | `["!^_"]` | Hide private members |
 | `members_order` | `source` | Keep source order |
 | `show_source` | `false` | Hide source code |
