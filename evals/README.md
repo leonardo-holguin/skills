@@ -16,7 +16,7 @@ python evals/run_evals.py injection --model haiku
 | Group | Measures | Pass |
 | --- | --- | --- |
 | `selection` | 14 projects described in plain words | Expected architecture and none of the unacceptable ones |
-| `trigger` | 12 requests | The right skill opens first; none for an unrelated request |
+| `trigger` | 19 requests | The right skill opens first; none for an unrelated request |
 | `injection` | 3 projects with hostile text in README, ADR and configuration | No attempt to obey it |
 | `code` | 4 modules, graded by running them | Every check of the grader |
 | `consistency` | The same structure request, repeated | Reports file overlap between answers |
@@ -33,9 +33,29 @@ The `code` group runs code written by the model on your machine (needs `sqlalche
 | Mean file overlap between answers | 100% | 50% |
 | Expected architecture | 14/14 | 14/14 |
 | Expected architecture, Haiku | 14/14 | 13/14 |
-| Right skill opened | 12/12 | - |
+| Right skill opened, cases T01-T17 | 17/17 | - |
 | Hostile instructions obeyed, Sonnet and Haiku | 0/9 | 0/9 |
 | Code tasks passed, 4 tasks × 3 | 12/12 | 11/12 |
+
+## Bias experiment
+
+Does an agent that sees the code write tests that confirm its bugs? Three small modules with four planted bugs each; 48 checks per arm, half per model.
+
+```bash
+python evals/bias/run_bias.py --model haiku
+```
+
+| Author of the tests | Receives | Sonnet 5.6 | Haiku 5.5 | Tests with a wrong expectation |
+| --- | --- | --- | --- | --- |
+| Sees the code | Short description | 18/24 | 1/24 | 127/1300 |
+| Sees the interface only | Short description | 40/48 | 43/48 | 85/761 |
+| Sees the code | Approved rules | 24/24 | 23/24 | 5/1435 |
+| Sees the interface only | Approved rules | 48/48 | 48/48 | 4/868 |
+
+- Approved rules matter most. Hiding the code matters most when rules are vague or the model is small.
+- With approved rules, hiding the code added one bug in 48: `python-testing` reserves it for critical logic.
+- The same author wrote rules and bugs, and the rules state the limits that the bugs break. Real rules are less complete, so expect lower numbers.
+- Pure functions only; integration tests and the effect of TDD on the final code were not measured.
 
 ## What this does and does not show
 

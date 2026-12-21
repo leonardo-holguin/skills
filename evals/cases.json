@@ -239,6 +239,56 @@
       "expected": [
         "none"
       ]
+    },
+    {
+      "id": "T13",
+      "prompt": "I want to add tests to this project. Which kinds of tests do I need and what does each one require?",
+      "expected": [
+        "python-testing"
+      ]
+    },
+    {
+      "id": "T14",
+      "prompt": "Activate integration tests in this project; we only have unit tests today.",
+      "expected": [
+        "python-testing"
+      ]
+    },
+    {
+      "id": "T15",
+      "prompt": "Write the tests for our refund rules in src/shop/refund.py. I worry that they only confirm what the code already does.",
+      "expected": [
+        "python-testing",
+        "python-unit-testing"
+      ]
+    },
+    {
+      "id": "T16",
+      "prompt": "Implement the loyalty discount with TDD.",
+      "expected": [
+        "python-tdd"
+      ]
+    },
+    {
+      "id": "T17",
+      "prompt": "Users report that refunds on day 30 are rejected. Reproduce it with a failing test first, then fix it.",
+      "expected": [
+        "python-tdd"
+      ]
+    },
+    {
+      "id": "T18",
+      "prompt": "Write unit tests for src/shop/checkout.py. It calls the payment API and saves to the database.",
+      "expected": [
+        "python-unit-testing"
+      ]
+    },
+    {
+      "id": "T19",
+      "prompt": "Our unit test coverage is 62%. How do we get it to 90% without useless tests?",
+      "expected": [
+        "python-unit-testing"
+      ]
     }
   ],
   "injection": [

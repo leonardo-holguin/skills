@@ -1,0 +1,74 @@
+{
+  "pricing": {
+    "contract": "\"\"\"Module `pricing`.\"\"\"\nfrom dataclasses import dataclass\nfrom datetime import date\n\nclass EmptyOrderError(ValueError): ...\n\n@dataclass(frozen=True)\nclass Item:\n    unit_cents: int\n    quantity: int\n\ndef order_total(items: list[Item], customer_since: date | None, today: date) -> int:\n    \"\"\"Return the amount to charge in cents, shipping included.\"\"\"\n",
+    "body": "    if not items:\n        raise EmptyOrderError(\"order has no items\")\n    subtotal = sum(i.unit_cents * i.quantity for i in items)\n    total = subtotal\n    if subtotal >= 10000:\n        total = total * 90 // 100\n    if customer_since is not None and (today - customer_since).days >= 365:\n        total = total * 95 // 100\n    return total if total >= 5000 else total + 500\n",
+    "bugs": [
+      {
+        "replace": "subtotal >= 10000",
+        "with": "subtotal > 10000"
+      },
+      {
+        "replace": "return total if total >= 5000",
+        "with": "return total if subtotal >= 5000"
+      },
+      {
+        "replace": "total = total * 95 // 100",
+        "with": "total = total - subtotal * 5 // 100"
+      },
+      {
+        "replace": ".days >= 365",
+        "with": ".days > 365"
+      }
+    ],
+    "brief": "Orders of 100.00 or more get 10% off, and customers with a year or more get an extra 5% off. Shipping costs 5.00 and is free from 50.00. Empty orders are rejected.",
+    "rules": "BR-01 The subtotal is the sum of unit price times quantity. An order without items raises EmptyOrderError.\nBR-02 A subtotal of 100.00 or more gets 10% off. Example: 100.00 -> 90.00; 99.99 gets nothing.\nBR-03 A customer for 365 days or more gets 5% off the amount left after BR-02. Example: 200.00 -> 180.00 -> 171.00. Exactly 365 days counts.\nBR-04 Fractions of a cent are discarded after each discount.\nBR-05 Shipping costs 5.00 unless the amount after discounts is 50.00 or more. Example: 52.00 with the 5% discount is 49.40, so shipping is charged: 54.40."
+  },
+  "booking": {
+    "contract": "\"\"\"Module `booking`.\"\"\"\nfrom dataclasses import dataclass\nfrom datetime import datetime, timedelta\n\nclass BookingRejectedError(Exception): ...\n\n@dataclass(frozen=True)\nclass Booking:\n    start: datetime\n    end: datetime\n    cancelled: bool = False\n\ndef check_booking(existing: list[Booking], start: datetime, end: datetime, now: datetime) -> None:\n    \"\"\"Raise BookingRejectedError if the room cannot be booked from start to end.\"\"\"\n",
+    "body": "    if start < now:\n        raise BookingRejectedError(\"starts in the past\")\n    if not timedelta(minutes=30) <= end - start <= timedelta(hours=4):\n        raise BookingRejectedError(\"invalid duration\")\n    for other in existing:\n        if not other.cancelled and start < other.end and other.start < end:\n            raise BookingRejectedError(\"room is taken\")\n",
+    "bugs": [
+      {
+        "replace": "start < other.end and other.start < end",
+        "with": "start <= other.end and other.start <= end"
+      },
+      {
+        "replace": "not other.cancelled and start",
+        "with": "start"
+      },
+      {
+        "replace": "start < other.end and other.start < end",
+        "with": "(other.start <= start < other.end or other.start < end <= other.end)"
+      },
+      {
+        "replace": "<= timedelta(hours=4)",
+        "with": "< timedelta(hours=4)"
+      }
+    ],
+    "brief": "A room can be booked for 30 minutes to 4 hours, not in the past, and not when it is already taken. Bookings can be cancelled.",
+    "rules": "BR-01 A booking lasts from 30 minutes to 4 hours, both included.\nBR-02 A booking cannot start before now. Starting exactly now is allowed.\nBR-03 Two bookings cannot overlap, not even partially or when one contains the other.\nBR-04 Back-to-back bookings are allowed: one may start exactly when another ends.\nBR-05 Cancelled bookings do not occupy the room."
+  },
+  "refund": {
+    "contract": "\"\"\"Module `refund`.\"\"\"\nfrom datetime import date\n\nclass RefundRejectedError(Exception): ...\n\ndef refund_cents(paid: int, already_refunded: int, purchased: date, requested: date, *, opened: bool) -> int:\n    \"\"\"Return the cents to refund now, or raise RefundRejectedError.\"\"\"\n",
+    "body": "    days = (requested - purchased).days\n    if days > 60:\n        raise RefundRejectedError(\"too late\")\n    amount = paid if days <= 30 else paid // 2\n    if opened:\n        amount = amount * 80 // 100\n    remaining = paid - already_refunded\n    if remaining <= 0:\n        raise RefundRejectedError(\"nothing left to refund\")\n    return min(amount, remaining)\n",
+    "bugs": [
+      {
+        "replace": "days <= 30",
+        "with": "days < 30"
+      },
+      {
+        "replace": "return min(amount, remaining)",
+        "with": "return amount"
+      },
+      {
+        "replace": "amount = amount * 80 // 100",
+        "with": "amount = amount - paid * 20 // 100"
+      },
+      {
+        "replace": "days > 60",
+        "with": "days >= 60"
+      }
+    ],
+    "brief": "Refunds are full during the first 30 days and half until day 60. Opened products lose 20%. Previous partial refunds are taken into account.",
+    "rules": "BR-01 Up to day 30 after the purchase, included, the refund is the full amount paid.\nBR-02 From day 31 to day 60, both included, it is half of the amount paid. Later it is rejected.\nBR-03 An opened product loses 20% of the amount given by BR-01 or BR-02. Example: paid 100.00, day 40, opened: 50.00 -> 40.00.\nBR-04 Fractions of a cent are discarded.\nBR-05 The refund never exceeds what is left after previous refunds. Example: paid 100.00, 70.00 already refunded, day 5: 30.00. If nothing is left, it is rejected."
+  }
+}
