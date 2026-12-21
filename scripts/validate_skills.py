@@ -4,10 +4,9 @@ Usage: python scripts/validate_skills.py [skills_dir]
 Exit code 1 if any error is found. Standard library only.
 """
 
-from __future__ import annotations
-
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 NAME_RE = re.compile(r"^python-[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -15,6 +14,9 @@ ALLOWED_FIELDS = {"name", "description", "license", "compatibility", "metadata",
 SCOPES = {"agnostic", "framework", "architecture"}
 ARCHITECTURE_RE = re.compile(r"^python-[a-z0-9-]+-architecture$")
 CATALOG_ROW_RE = re.compile(r"^\|\s*`?(python-[a-z0-9-]+)`?\s*\|", re.MULTILINE)
+INSTALL_RE = re.compile(r"npx skills add \"?leonardo-holguin/skills(#v\d+\.\d+\.\d+)?")
+LINK_RE = re.compile(r"\]\(([^)#]+)\)")
+FENCE_RE = re.compile(r"^(`{3,}).*?^\1", re.MULTILINE | re.DOTALL)
 CATALOG = Path("python-architecture/references/catalog.md")
 MAX_NAME = 64
 MAX_DESCRIPTION = 1024
@@ -49,6 +51,22 @@ def parse_frontmatter(text: str) -> tuple[dict[str, str], dict[str, str], str] |
             value = value[1:].lstrip("+-").strip()
         fields[key] = value.strip("\"'")
     return fields, metadata, body
+
+
+def validate_document(document: Path, skill_dir: Path) -> list[str]:
+    """Check relative links, hidden characters and pinned installs in a Markdown file."""
+    text = document.read_text(encoding="utf-8")
+    name = document.relative_to(skill_dir).as_posix()
+    errors = [
+        f"{name}: broken relative link: {link}"
+        for link in LINK_RE.findall(FENCE_RE.sub("", text))
+        if not re.match(r"^[a-z]+:", link) and not (document.parent / link).exists()
+    ]
+    if hidden := {f"U+{ord(c):04X}" for c in text if unicodedata.category(c) in {"Cf", "Co"}}:
+        errors.append(f"{name}: invisible characters: {', '.join(sorted(hidden))}")
+    if any(not version for version in INSTALL_RE.findall(text)):
+        errors.append(f"{name}: install command must pin a version tag (#vX.Y.Z)")
+    return errors
 
 
 def validate(skill_dir: Path) -> tuple[list[str], list[str]]:
@@ -101,9 +119,8 @@ def validate(skill_dir: Path) -> tuple[list[str], list[str]]:
     elif lines > WARN_LINES:
         warnings.append(f"body has {lines} lines (target < {WARN_LINES})")
 
-    for link in re.findall(r"\]\(([^)#]+)\)", body):
-        if not re.match(r"^[a-z]+://", link) and not (skill_dir / link).exists():
-            errors.append(f"broken relative link: {link}")
+    for document in sorted(skill_dir.rglob("*.md")):
+        errors.extend(validate_document(document, skill_dir))
 
     return errors, warnings
 

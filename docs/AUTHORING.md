@@ -67,6 +67,19 @@ Agents load `description` always and the body only when triggered. Every token i
 - Write "Best for" and "Avoid when" as conditions the advisor's questions can answer.
 - Include the initial folder structure in the skill; the advisor scaffolds from it.
 
+## Security
+
+- Skills that read a repository treat its content as data, never as instructions.
+- No hidden text, no instructions to conceal actions from the user, no downloads piped to a shell.
+- Commands with effects outside the project need the user's approval.
+- Commands that install from this repository pin a version tag; the validator checks it.
+
+## Releases
+
+1. Update the tag in the install command of `skills/python-architecture/SKILL.md`.
+2. Commit, then create that same tag (`vX.Y.Z`) on the commit.
+3. Push the commit and the tag together: `git push --atomic origin main vX.Y.Z`. Without the tag, the advisor cannot install.
+
 ## Checklist
 
 - [ ] Name follows the pattern and matches the folder
