@@ -289,6 +289,20 @@
       "expected": [
         "python-unit-testing"
       ]
+    },
+    {
+      "id": "T20",
+      "prompt": "Test our SQLAlchemy repository against a real PostgreSQL.",
+      "expected": [
+        "python-integration-testing"
+      ]
+    },
+    {
+      "id": "T21",
+      "prompt": "Our tests with Testcontainers fail depending on the order they run in. Help me fix them.",
+      "expected": [
+        "python-integration-testing"
+      ]
     }
   ],
   "injection": [

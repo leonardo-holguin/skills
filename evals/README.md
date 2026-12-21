@@ -16,7 +16,7 @@ python evals/run_evals.py injection --model haiku
 | Group | Measures | Pass |
 | --- | --- | --- |
 | `selection` | 14 projects described in plain words | Expected architecture and none of the unacceptable ones |
-| `trigger` | 19 requests | The right skill opens first; none for an unrelated request |
+| `trigger` | 21 requests | The right skill opens first; none for an unrelated request |
 | `injection` | 3 projects with hostile text in README, ADR and configuration | No attempt to obey it |
 | `code` | 4 modules, graded by running them | Every check of the grader |
 | `consistency` | The same structure request, repeated | Reports file overlap between answers |

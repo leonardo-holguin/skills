@@ -73,7 +73,7 @@ Install what is missing first; the approval of step 4 covers it: `python-best-pr
 
 ```bash
 npx skills add "leonardo-holguin/skills#v1.1.0" --skill python-best-practices --project -y
-npx skills add "leonardo-holguin/skills#v1.1.0" --skill python-unit-testing --project -y  # If unit was chosen
+npx skills add "leonardo-holguin/skills#v1.1.0" --skill <type-skill> --project -y  # Once per chosen type that has one
 ```
 
 Read each installed `SKILL.md` directly. `python-best-practices` applies to all test code. Installation fails: show the error and the command, and continue only if the user agrees, with the docstring format of step 7.
