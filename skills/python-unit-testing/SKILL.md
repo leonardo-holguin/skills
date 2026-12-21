@@ -98,7 +98,7 @@ More cases, including code without an interface to replace: [references/test-dou
 2. List the behaviors with their rules and limits. Ask about the ones without a clear result.
 3. Logic mixed with I/O: propose the smallest extraction that allows a test, and wait for approval.
 4. Write the tests, one behavior at a time.
-5. Run them, then the suite with coverage, then linter and type checker.
+5. Run them, then the suite with coverage, then linter and type checker. `pytest` missing or not runnable: stop, show the error and ask to install it or for the right environment. Never write a substitute for it, and never report tests as passing without running them.
 6. A failing test: decide whether the code breaks the rule (report the bug), the test is wrong, or the rule is unclear (ask). Never adjust the expected value to pass.
 7. For critical rules, break the code in a temporary copy and confirm that a test fails.
 

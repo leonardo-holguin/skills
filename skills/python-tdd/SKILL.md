@@ -37,6 +37,7 @@ Write one failing test for one agreed behavior, make it pass with the simplest c
 3. Agree on the public interface: names, parameters, errors.
 4. Order the rules: simplest useful case first, then limits, then rejections.
 5. Run the existing suite. It must be green, or the failures known and reported.
+6. Test runner missing or not runnable: stop, show the error and ask to install it or for the right environment. Never write a substitute for it, and never report tests as passing without running them. Without a real red there is no TDD.
 
 ## Cycle
 
