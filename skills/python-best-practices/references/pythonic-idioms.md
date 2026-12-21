@@ -2,96 +2,6 @@
 
 Bad/good pairs for rules that are often misapplied. Docstrings omitted for brevity.
 
-## Guard clauses
-
-```python
-# Bad
-def process(order: Order | None) -> None:
-    if order is not None:
-        if order.is_paid:
-            ship(order)
-
-# Good
-def process(order: Order | None) -> None:
-    if order is None or not order.is_paid:
-        return
-    ship(order)
-```
-
-## Mutable defaults
-
-```python
-# Bad
-def add(item: str, items: list[str] = []) -> list[str]: ...
-
-# Good
-def add(item: str, items: list[str] | None = None) -> list[str]:
-    items = [] if items is None else items
-    ...
-```
-
-## Keyword-only flags
-
-```python
-# Bad: send(msg, True, False)
-def send(msg: str, urgent: bool, retry: bool) -> None: ...
-
-# Good: send(msg, urgent=True)
-def send(msg: str, *, urgent: bool = False, retry: bool = True) -> None: ...
-```
-
-## Data containers
-
-```python
-# Bad
-user = {"id": 1, "name": "Ana"}
-
-# Good
-@dataclass(slots=True, frozen=True)
-class User:
-    id: int
-    name: str
-```
-
-## Constants and enums
-
-```python
-# Bad
-if status == 3: ...
-
-# Good
-class Status(StrEnum):
-    PENDING = "pending"
-    SHIPPED = "shipped"
-
-if status is Status.SHIPPED: ...
-```
-
-## Iteration
-
-```python
-# Bad
-for i in range(len(names)):
-    print(i, names[i], ages[i])
-
-# Good
-for i, (name, age) in enumerate(zip(names, ages, strict=True)):
-    ...
-```
-
-## Comprehensions and generators
-
-```python
-# Good: comprehension for building collections
-active = [u for u in users if u.is_active]
-
-# Good: generator for streaming or single-pass aggregation
-total = sum(item.price for item in cart)
-
-# Bad: comprehension for side effects or deeply nested logic
-[send(u) for u in users]
-```
-
 ## EAFP
 
 ```python
@@ -104,31 +14,6 @@ try:
     data = path.read_text()
 except FileNotFoundError:
     data = ""
-```
-
-## Resources
-
-```python
-# Bad
-f = open(path)
-data = f.read()
-f.close()
-
-# Good
-data = path.read_text(encoding="utf-8")
-
-with path.open(encoding="utf-8") as f:
-    for line in f: ...
-```
-
-## Paths
-
-```python
-# Bad
-os.path.join(base, "data", "file.csv")
-
-# Good
-base / "data" / "file.csv"
 ```
 
 ## Pattern matching
@@ -157,27 +42,6 @@ def first(items: List[T]) -> Optional[T]: ...
 def first[T](items: Sequence[T]) -> T | None: ...
 
 type JsonValue = str | int | float | bool | None | list[JsonValue] | dict[str, JsonValue]
-```
-
-## Overrides and constants
-
-```python
-from typing import Final, override
-
-MAX_RETRIES: Final = 3
-
-class FileStore(Store):
-    @override
-    def save(self, item: Item) -> None: ...
-```
-
-## Walrus operator
-
-Use only when it removes duplication and stays readable.
-
-```python
-if (match := PATTERN.search(text)) is not None:
-    return match.group(1)
 ```
 
 ## Dict merge and string affixes

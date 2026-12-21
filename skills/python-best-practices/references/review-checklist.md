@@ -12,7 +12,7 @@ Review only changed code. Severity: **high** (bug, security, broken contract), *
 - [ ] Each function/class has a single responsibility
 - [ ] No growing `if/elif` chains on types or strings that should be a mapping or polymorphism
 - [ ] Subclasses honor parent contracts
-- [ ] Dependencies injected and typed as `Protocol`/`ABC`, not instantiated inside logic
+- [ ] I/O collaborators injected, not instantiated inside logic; `Protocol` only with a real second implementation, a replaceable service or a port
 - [ ] No duplicated knowledge; no premature abstraction
 - [ ] No speculative parameters, layers or config
 - [ ] I/O separated from pure logic

@@ -68,13 +68,18 @@ class OrderService:
     def __init__(self) -> None:
         self._repo = PostgresOrderRepository()
 
-# Good: abstraction injected
-class OrderRepository(Protocol):
-    def add(self, order: Order) -> None: ...
-
+# Good: concrete collaborator injected; enough with a single implementation
 class OrderService:
-    def __init__(self, repo: OrderRepository) -> None:
-        self._repo = repo
+    def __init__(self, session: Session) -> None:
+        self._session = session
+
+# Good: replaceable external service behind a Protocol
+class PaymentGateway(Protocol):
+    def charge(self, order: Order) -> Receipt: ...
+
+class Checkout:
+    def __init__(self, gateway: PaymentGateway) -> None:
+        self._gateway = gateway
 ```
 
 ## DRY

@@ -30,7 +30,7 @@ Write and review Python that is simple, explicit, typed, documented and passes s
 - **OCP:** extend via new classes, functions or mappings, not by growing `if/elif` chains on types.
 - **LSP:** subclasses honor the parent contract: same signatures, no stricter preconditions, no new exceptions.
 - **ISP:** small `Protocol`s with only the methods the consumer uses.
-- **DIP:** depend on `Protocol` (structural typing, PEP 544) or `ABC`, inject dependencies via constructor or parameters; never instantiate collaborators inside business logic.
+- **DIP:** pass collaborators that do I/O through the constructor or parameters; never instantiate them inside business logic. Define a `Protocol` only when there are two real implementations, a replaceable external service, or an architecture that requires ports; otherwise inject the concrete class (a database `Session`, a client).
 - **DRY:** extract on the third repetition of the same knowledge, not on coincidental similarity.
 - **KISS/YAGNI:** no speculative parameters, layers, base classes or config.
 - Composition over inheritance; max one level of inheritance outside frameworks.
@@ -91,7 +91,7 @@ All docstrings and comments in English, following PEP 257.
 - Modules: summarize purpose and main exports.
 - Never repeat type hints in docstrings.
 - Comments explain *why*, never *what*. Delete commented-out code.
-- If the project already uses a docstring style (Google, NumPy, Sphinx), follow it.
+- Style: the one the project already uses (Google, NumPy or Sphinx). None: Google, as below.
 
 ```python
 def transfer(source: Account, target: Account, amount: Decimal) -> Receipt:
