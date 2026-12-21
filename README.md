@@ -1,64 +1,117 @@
 # Python Agent Skills
 
-Python-focused [Agent Skills](https://agentskills.io) for AI coding agents. Installable with [`npx skills`](https://github.com/vercel-labs/skills) and usable by any agent that supports the open `SKILL.md` format: Claude Code, Codex (OpenAI), Gemini CLI, OpenCode, Cursor, GitHub Copilot and others.
+[![Validate skills](https://github.com/leonardo-holguin/skills/actions/workflows/validate.yml/badge.svg)](https://github.com/leonardo-holguin/skills/actions/workflows/validate.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-## Install
+**Make your AI coding agent build Python projects the same way every time, with an architecture that fits and limits that CI can enforce.**
 
-```bash
-# List available skills
-npx skills add leonardo-holguin/skills --list
+13 [Agent Skills](https://agentskills.io) in the open `SKILL.md` format, for Claude Code, Codex, Gemini CLI, OpenCode, Cursor, GitHub Copilot and other compatible agents.
 
-# Install all skills (interactive agent selection)
-npx skills add leonardo-holguin/skills
+## Before and after
 
-# Install one skill
-npx skills add leonardo-holguin/skills --skill python-<name>
+The same request, asked 12 times: *"Propose the structure for a new FastAPI + SQLAlchemy CRUD backend with layered architecture."*
 
-# Install for specific agents, globally, without prompts
-npx skills add leonardo-holguin/skills -a claude-code -a codex -a gemini-cli -a opencode -g -y
+```
+Without skills, answer 1       Without skills, answer 2       With skills, every answer
+------------------------       ------------------------       -------------------------
+api/dependencies.py            api/dependencies.py            api/deps.py
+api/errors.py                  api/error_handlers.py          api/errors.py
+api/routers/health.py          api/router.py                  api/routes/orders.py
+api/routers/orders.py          api/routes/health.py           api/schemas.py
+config.py                      api/routes/orders.py           config.py
+db/base.py                     core/config.py                 db/models.py
+db/models/orders.py            core/logging.py                db/queries/orders.py
+db/session.py                  db/base.py                     main.py
+domain/exceptions.py           db/session.py                  services/errors.py
+domain/orders.py               main.py                        services/orders.py
+logging.py                     models/order.py
+main.py                        repositories/order.py
+repositories/orders.py         schemas/order.py
+schemas/orders.py              services/exceptions.py
+services/orders.py             services/order.py
 ```
 
-Manual install: copy `skills/<skill-name>/` into your agent's skills directory (e.g. `.claude/skills/`, `.agents/skills/`).
+Without skills: 9 different structures in 12 answers. With them: 1. These are real answers; method, limits and results where the skills made **no** difference are in [evals/](evals/README.md).
+
+## Quick start
+
+```bash
+npx skills add leonardo-holguin/skills
+```
+
+Then ask your agent:
+
+> Which architecture should I use for this project?
+
+The advisor reads your repository, asks only what it cannot deduce, recommends an architecture with its cost and the runner-up, and installs the matching skill if you agree. It often recommends none: scripts and prototypes rarely need one.
+
+<details>
+<summary>More install options</summary>
+
+```bash
+# List the skills
+npx skills add leonardo-holguin/skills --list
+
+# Install one
+npx skills add leonardo-holguin/skills --skill python-error-handling
+
+# Pin a version
+npx skills add "leonardo-holguin/skills#v1.0.0" --skill python-architecture
+
+# Specific agents, globally, without prompts
+npx skills add leonardo-holguin/skills -a claude-code -a codex -g -y
+```
+
+Manual install: copy `skills/<skill-name>/` into your agent's skills directory (`.claude/skills/`, `.agents/skills/`).
+
+</details>
 
 ## Skills
 
-| Skill | Scope | Description |
-| --- | --- | --- |
-| [python-best-practices](skills/python-best-practices/SKILL.md) | agnostic | SOLID, DRY, PEP 8/20/257, modern typing, Pythonic idioms, strict ruff + ty + pre-commit. For writing and reviewing code |
-| [python-documentation](skills/python-documentation/SKILL.md) | agnostic | API reference from docstrings (Zensical + mkdocstrings), project/module Markdown only when needed, llms.txt, doctests, CI build |
-| [python-error-handling](skills/python-error-handling/SKILL.md) | agnostic | Exception design and translation, boundaries, structured stdlib logging with context and redaction, timeouts, retries with tenacity |
-| [python-agentic-architecture](skills/python-agentic-architecture/SKILL.md) | architecture: agentic | LLM agents: bounded loop, typed tools, approvals, prompt injection limits, evaluation; provider-neutral |
-| [python-architecture](skills/python-architecture/SKILL.md) | agnostic | Architecture advisor: asks strategic questions, recommends an architecture from its catalog, installs its skill, records an ADR and scaffolds |
-| [python-event-driven-architecture](skills/python-event-driven-architecture/SKILL.md) | architecture: event-driven | Event contracts, transactional outbox, idempotent consumers, DLQ, sagas; AWS examples (SNS, SQS, EventBridge, Lambda) and broker-neutral rules |
-| [python-hexagonal-architecture](skills/python-hexagonal-architecture/SKILL.md) | architecture: hexagonal | Pure domain, use cases, `Protocol` ports, adapters, unit of work, import rules enforced in CI, tests per layer |
-| [python-layered-architecture](skills/python-layered-architecture/SKILL.md) | architecture: layered | Presentation, service and data layers for CRUD backends, service-owned transactions, named queries, import rules enforced in CI, tests on a real database |
-| [python-modular-monolith-architecture](skills/python-modular-monolith-architecture/SKILL.md) | architecture: modular-monolith | Business modules with public APIs, private internals, owned schemas, in-process events, boundaries enforced in CI, Django notes, service extraction |
-| [python-mvvm-architecture](skills/python-mvvm-architecture/SKILL.md) | architecture: mvvm | Desktop GUIs: testable view models, thin views, background work without freezing; PySide6 examples |
-| [python-pipeline-architecture](skills/python-pipeline-architecture/SKILL.md) | architecture: pipeline | Batch and data pipelines: record contracts, pure steps, rejected records, idempotent reruns, scaling, ML and LLM steps |
-| [python-plugin-architecture](skills/python-plugin-architecture/SKILL.md) | architecture: plugin | Extensible tools: versioned contract, entry point discovery, isolation of failing plugins |
-| [python-vertical-slice-architecture](skills/python-vertical-slice-architecture/SKILL.md) | architecture: vertical-slice | One self-contained module per use case, minimal sharing, independence enforced in CI |
+### Choose an architecture
 
-**Scope:** `agnostic` works with any framework/architecture; otherwise the framework or architecture is named in the skill.
+| Skill | Use it for |
+| --- | --- |
+| [python-architecture](skills/python-architecture/SKILL.md) | **Start here.** Recommends, installs and records the architecture; also evaluates existing projects |
 
-## Defaults
+### Architectures
 
-Unless a skill states otherwise, skills assume Python 3.12+, `uv`, `ruff`, `pytest` and type hints.
+| Skill | Best for |
+| --- | --- |
+| [python-layered-architecture](skills/python-layered-architecture/SKILL.md) | CRUD APIs, small backends, internal tools |
+| [python-vertical-slice-architecture](skills/python-vertical-slice-architecture/SKILL.md) | Many different use cases that change independently |
+| [python-hexagonal-architecture](skills/python-hexagonal-architecture/SKILL.md) | Complex rules, several entry points, replaceable integrations |
+| [python-modular-monolith-architecture](skills/python-modular-monolith-architecture/SKILL.md) | Several business areas or teams in one deployment, Django included |
+| [python-event-driven-architecture](skills/python-event-driven-architecture/SKILL.md) | Several systems reacting to the same event; AWS examples |
+| [python-pipeline-architecture](skills/python-pipeline-architecture/SKILL.md) | ETL, reports, ingestion, training, fixed LLM steps |
+| [python-mvvm-architecture](skills/python-mvvm-architecture/SKILL.md) | Desktop applications that must not freeze; PySide6 examples |
+| [python-plugin-architecture](skills/python-plugin-architecture/SKILL.md) | Tools extended by third parties |
+| [python-agentic-architecture](skills/python-agentic-architecture/SKILL.md) | A language model that chooses its next step, with limits and approvals |
 
-## Repository layout
+### Any Python project
 
-```
-skills/<skill-name>/SKILL.md   # One folder per skill (required file)
-skills/<skill-name>/references/ # Optional on-demand docs
-skills/<skill-name>/scripts/    # Optional executable helpers
-skills/<skill-name>/assets/     # Optional templates/static files
-templates/SKILL.template.md     # Starting point for new skills
-docs/AUTHORING.md               # Naming and writing rules
-scripts/validate_skills.py      # Spec validator (runs in CI)
-```
+| Skill | Covers |
+| --- | --- |
+| [python-best-practices](skills/python-best-practices/SKILL.md) | Typing, design rules and strict `ruff` + `ty` + `pre-commit`, for writing and reviewing code |
+| [python-error-handling](skills/python-error-handling/SKILL.md) | Exceptions, structured logging with redaction, timeouts and retries |
+| [python-documentation](skills/python-documentation/SKILL.md) | API reference from docstrings, docs site and CI build |
+
+Defaults: Python 3.12+, `uv`, `ruff`, `pytest` and type hints. Your project's conventions take precedence.
+
+## What makes them different
+
+- **They say when not to use them.** Every architecture skill starts with the cases where something simpler is better.
+- **Limits you can enforce.** Most architecture skills include `import-linter` contracts or tests that fail when code crosses a boundary.
+- **Examples taken from working code.** The main examples come from small projects that were run, tested and type-checked.
+- **Measured against a control.** Including the parts that did not improve.
+
+## Security
+
+Skills run with your agent's permissions, so review them before installing. These contain no hidden text, network calls or remote scripts; the advisor treats your repository's content as data and asks before installing anything. CI checks for invisible characters, broken links and unpinned installs.
 
 ## Contributing
 
-Read [docs/AUTHORING.md](docs/AUTHORING.md), then run:
+Issues and pull requests are welcome, especially evaluation cases where a skill gives bad advice. Read [docs/AUTHORING.md](docs/AUTHORING.md) and run:
 
 ```bash
 python scripts/validate_skills.py
