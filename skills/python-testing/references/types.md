@@ -18,6 +18,7 @@ Installed together with their type. A type without a row uses only this skill.
 | --- | --- |
 | `python-unit-testing` | Unit |
 | `python-integration-testing` | Integration |
+| `python-e2e-testing` | End-to-end |
 
 ## Recommend
 
@@ -41,7 +42,7 @@ Use what the project already has. Otherwise:
 | All | `pytest` |
 | Unit | `pytest-cov`, `pytest-randomly`, `diff-cover`; `hypothesis`, only for rules that hold for every input |
 | Integration | `testcontainers`; `pytest-httpserver` for third-party APIs |
-| End-to-end | API: `httpx`; browser: `pytest-playwright` |
+| End-to-end | API: `httpx`; browser: `pytest-playwright`; services: `testcontainers`, `pytest-httpserver` |
 | Contract | OpenAPI: `schemathesis`; events: `jsonschema` or the Pydantic models |
 | Architecture | `import-linter` |
 | Performance | Function: `pytest-benchmark`; service: `locust` |

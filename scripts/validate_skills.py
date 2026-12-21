@@ -103,7 +103,7 @@ def validate(skill_dir: Path) -> tuple[list[str], list[str]]:
         errors.append("'description' is required")
     elif len(description) > MAX_DESCRIPTION:
         errors.append(f"description exceeds {MAX_DESCRIPTION} chars")
-    elif "use when" not in description.lower():
+    elif not re.search(r"\buse (when|before)\b", description, re.IGNORECASE):
         warnings.append("description should state when to use it ('Use when ...')")
 
     if len(fields.get("compatibility", "")) > MAX_COMPATIBILITY:

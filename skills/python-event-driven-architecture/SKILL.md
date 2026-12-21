@@ -1,6 +1,6 @@
 ---
 name: python-event-driven-architecture
-description: Event-driven architecture for Python services - event contracts, transactional outbox, idempotent consumers, retries and dead-letter queues, ordering, sagas, with AWS examples (SNS, SQS, EventBridge, Lambda) and broker-neutral rules. Use when services communicate through a broker, when publishing or consuming events, processing queues with workers or Lambda, or fixing lost, duplicated or out-of-order messages.
+description: Event-driven architecture for Python services - event contracts, transactional outbox, idempotent consumers, retries and dead-letter queues, ordering, sagas, with AWS examples (SNS, SQS, EventBridge, Lambda) and broker-neutral rules. Use before answering questions about duplicated, lost or out-of-order messages in a queue consumer, and when services communicate through a broker, when publishing or consuming events, processing queues with workers or Lambda, or fixing lost, duplicated or out-of-order messages.
 license: MIT
 metadata:
   scope: architecture

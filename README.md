@@ -5,7 +5,7 @@
 
 **Make your AI coding agent build Python projects the same way every time, with an architecture that fits and limits that CI can enforce.**
 
-17 [Agent Skills](https://agentskills.io) in the open `SKILL.md` format, for Claude Code, Codex, Gemini CLI, OpenCode, Cursor, GitHub Copilot and other compatible agents.
+18 [Agent Skills](https://agentskills.io) in the open `SKILL.md` format, for Claude Code, Codex, Gemini CLI, OpenCode, Cursor, GitHub Copilot and other compatible agents.
 
 ## Before and after
 
@@ -54,7 +54,7 @@ Then ask your agent:
 
 > Which architecture should I use for this project?
 
-The advisor reads your repository, asks only what it cannot deduce, recommends an architecture with its cost and the runner-up, and installs the matching skill if you agree. It often recommends none: scripts and prototypes rarely need one.
+The advisor reads your repository, asks only what it cannot deduce, recommends an architecture with its cost and the runner-up, and installs the matching skill if you agree, together with best practices, error handling and documentation (you can leave any out). It often recommends none: scripts and prototypes rarely need one.
 
 <details>
 <summary>More install options</summary>
@@ -67,7 +67,7 @@ npx skills add leonardo-holguin/skills --list
 npx skills add leonardo-holguin/skills --skill python-error-handling
 
 # Pin a version
-npx skills add "leonardo-holguin/skills#v1.1.0" --skill python-architecture
+npx skills add "leonardo-holguin/skills#v1.2.0" --skill python-architecture
 
 # Specific agents, globally, without prompts
 npx skills add leonardo-holguin/skills -a claude-code -a codex -g -y
@@ -106,6 +106,7 @@ Manual install: copy `skills/<skill-name>/` into your agent's skills directory (
 | [python-testing](skills/python-testing/SKILL.md) | Pick the test types you need, each in its own folder, with their requirements explained first. Tests come from rules you approve, not from the code, and follow `python-best-practices`, which it installs if missing |
 | [python-unit-testing](skills/python-unit-testing/SKILL.md) | `pytest` with FIRST and Arrange-Act-Assert, mocks that respect real signatures, 90% line and branch coverage of code with logic |
 | [python-integration-testing](skills/python-integration-testing/SKILL.md) | Real PostgreSQL, Redis, MongoDB and an AWS emulator in containers, local HTTP server for third-party APIs, isolated data |
+| [python-e2e-testing](skills/python-e2e-testing/SKILL.md) | The few critical flows, through API, browser (Playwright) or terminal, on the application started like production |
 | [python-tdd](skills/python-tdd/SKILL.md) | Red, green, refactor with the test frozen while the code is written; new projects and legacy code |
 
 ### Any Python project

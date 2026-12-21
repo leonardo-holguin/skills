@@ -56,7 +56,7 @@ Agents load `description` always and the body only when triggered. Every token i
 6. **Keep `SKILL.md` under 500 lines** (target < 200). Move detail to `references/` and say when to load it.
 7. **One level of references.** Link files directly from `SKILL.md`; avoid nested chains.
 8. **Relative paths** with forward slashes.
-9. **Self-contained.** Skills are installed individually; never reference other skills or repo files outside the skill folder. Exceptions: `python-architecture` names the skills in its catalog, and `python-testing` names `python-best-practices` (which it installs), `python-tdd` and the `python-<type>-testing` skills.
+9. **Self-contained.** Skills are installed individually; never reference other skills or repo files outside the skill folder. Exceptions: `python-architecture` names the skills in its catalog and installs `python-best-practices`, `python-error-handling` and `python-documentation` with them, and `python-testing` names `python-best-practices` (which it installs), `python-tdd` and the `python-<type>-testing` skills.
 10. **Provider-neutral.** No agent-specific tool names or syntax; describe actions generically ("run the tests", "read the file").
 
 ## Architecture skills
