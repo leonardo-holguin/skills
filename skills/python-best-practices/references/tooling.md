@@ -46,6 +46,6 @@ uv run pre-commit run --all-files   # Run all hooks
 - `convention = "pep257"` disables pydocstyle rules that conflict with PEP 257.
 - `COM812` and `ISC001` are ignored because they conflict with `ruff format`.
 - `CPY001` is ignored: copyright headers are a legal policy; enable it only if the project requires them.
-- `D` is ignored in `tests/`: descriptive test names replace docstrings.
+- `D` applies to `tests/` too: each test has a one-line docstring with the behavior or rule it checks, not a repetition of its name.
 - Per-file ignores in `tests/` keep `assert`, literal values and `__init__.py`-less test folders valid.
 - Justify every added ignore with an inline comment.
