@@ -5,7 +5,7 @@
 
 **Make your AI coding agent build Python projects the same way every time, with an architecture that fits and limits that CI can enforce.**
 
-13 [Agent Skills](https://agentskills.io) in the open `SKILL.md` format, for Claude Code, Codex, Gemini CLI, OpenCode, Cursor, GitHub Copilot and other compatible agents.
+16 [Agent Skills](https://agentskills.io) in the open `SKILL.md` format, for Claude Code, Codex, Gemini CLI, OpenCode, Cursor, GitHub Copilot and other compatible agents.
 
 ## Before and after
 
@@ -33,6 +33,17 @@ services/orders.py             services/order.py
 
 Without skills: 9 different structures in 12 answers. With them: 1. These are real answers; method, limits and results where the skills made **no** difference are in [evals/](evals/README.md).
 
+### Tests that find bugs instead of confirming them
+
+An agent that reads the code tends to write tests that agree with it. Bugs caught in modules with a planted bug, two models combined:
+
+| Who writes the tests | Short description | Approved rules |
+| --- | --- | --- |
+| Sees the code | 19/48 | 47/48 |
+| Sees only the interface | 83/96 | **96/96** |
+
+`python-testing` works from approved rules and hides the implementation from the author of critical tests. [Method and limits](evals/README.md#bias-experiment).
+
 ## Quick start
 
 ```bash
@@ -56,7 +67,7 @@ npx skills add leonardo-holguin/skills --list
 npx skills add leonardo-holguin/skills --skill python-error-handling
 
 # Pin a version
-npx skills add "leonardo-holguin/skills#v1.0.0" --skill python-architecture
+npx skills add "leonardo-holguin/skills#v1.1.0" --skill python-architecture
 
 # Specific agents, globally, without prompts
 npx skills add leonardo-holguin/skills -a claude-code -a codex -g -y
@@ -87,6 +98,14 @@ Manual install: copy `skills/<skill-name>/` into your agent's skills directory (
 | [python-mvvm-architecture](skills/python-mvvm-architecture/SKILL.md) | Desktop applications that must not freeze; PySide6 examples |
 | [python-plugin-architecture](skills/python-plugin-architecture/SKILL.md) | Tools extended by third parties |
 | [python-agentic-architecture](skills/python-agentic-architecture/SKILL.md) | A language model that chooses its next step, with limits and approvals |
+
+### Tests
+
+| Skill | Covers |
+| --- | --- |
+| [python-testing](skills/python-testing/SKILL.md) | Pick the test types you need, each in its own folder, with their requirements explained first. Tests come from rules you approve, not from the code, and follow `python-best-practices`, which it installs if missing |
+| [python-unit-testing](skills/python-unit-testing/SKILL.md) | `pytest` with FIRST and Arrange-Act-Assert, mocks that respect real signatures, 90% line and branch coverage of code with logic |
+| [python-tdd](skills/python-tdd/SKILL.md) | Red, green, refactor with the test frozen while the code is written; new projects and legacy code |
 
 ### Any Python project
 

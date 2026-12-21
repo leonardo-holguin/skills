@@ -1,0 +1,20 @@
+# Coverage of the unit tests only. Other test types never read this file.
+
+[tool.coverage.run]
+branch = true
+source = ["src"]
+# Code without logic to unit test. Justify every entry; integration tests cover it.
+omit = [
+    "src/*/adapters/*", # Database and HTTP clients
+    "src/*/main.py",    # Wiring
+]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+skip_covered = true
+exclude_also = [
+    "if TYPE_CHECKING:",
+    "@(typing\\.)?overload",
+    "class .*\\(.*Protocol.*\\):",
+]

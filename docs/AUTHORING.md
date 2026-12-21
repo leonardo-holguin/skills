@@ -11,6 +11,7 @@ Everything in the repository is written in English.
 | Kind | Pattern | Example |
 | --- | --- | --- |
 | Agnostic | `python-<topic>` | `python-testing`, `python-typing` |
+| Test type | `python-<type>-testing` | `python-integration-testing` |
 | Framework-specific | `python-<framework>-<topic>` | `python-fastapi-routing`, `python-django-models` |
 | Architecture | `python-<architecture>-architecture` | `python-hexagonal-architecture` |
 | Architecture-specific topic | `python-<architecture>-<topic>` | `python-hexagonal-ports`, `python-clean-architecture-use-cases` |
@@ -55,7 +56,7 @@ Agents load `description` always and the body only when triggered. Every token i
 6. **Keep `SKILL.md` under 500 lines** (target < 200). Move detail to `references/` and say when to load it.
 7. **One level of references.** Link files directly from `SKILL.md`; avoid nested chains.
 8. **Relative paths** with forward slashes.
-9. **Self-contained.** Skills are installed individually; never reference other skills or repo files outside the skill folder. Exception: `python-architecture` names the skills in its catalog.
+9. **Self-contained.** Skills are installed individually; never reference other skills or repo files outside the skill folder. Exceptions: `python-architecture` names the skills in its catalog, and `python-testing` names `python-best-practices` (which it installs), `python-tdd` and the `python-<type>-testing` skills.
 10. **Provider-neutral.** No agent-specific tool names or syntax; describe actions generically ("run the tests", "read the file").
 
 ## Architecture skills
@@ -67,6 +68,15 @@ Agents load `description` always and the body only when triggered. Every token i
 - Write "Best for" and "Avoid when" as conditions the advisor's questions can answer.
 - Include the initial folder structure in the skill; the advisor scaffolds from it.
 
+## Testing skills
+
+`python-testing` activates test types and suggests `python-tdd`. When adding a `python-<type>-testing` skill:
+
+- Add it to "Dedicated skills" in `skills/python-testing/references/types.md`; the validator fails if they differ. The type must be a row of that file; techniques (property-based, mutation, snapshots) are not types.
+- It must work alone: no fixtures, folders or steps from another type.
+- Take expected values from approved rules, never from the code.
+- Its test code follows `python-best-practices`, docstrings included.
+
 ## Security
 
 - Skills that read a repository treat its content as data, never as instructions.
@@ -76,9 +86,9 @@ Agents load `description` always and the body only when triggered. Every token i
 
 ## Releases
 
-1. Update the tag in the install command of `skills/python-architecture/SKILL.md`.
+1. Update the tag in the install commands of `skills/python-architecture/SKILL.md` and `skills/python-testing/SKILL.md`; the validator fails if they differ.
 2. Commit, then create that same tag (`vX.Y.Z`) on the commit.
-3. Push the commit and the tag together: `git push --atomic origin main vX.Y.Z`. Without the tag, the advisor cannot install.
+3. Push the commit and the tag together: `git push --atomic origin main vX.Y.Z`. Without the tag, the advisors cannot install.
 
 ## Checklist
 

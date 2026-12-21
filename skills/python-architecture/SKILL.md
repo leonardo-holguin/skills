@@ -80,7 +80,7 @@ No catalog entry fits, or the catalog is empty: say so plainly, describe what th
 Already installed: skip to step 6. Otherwise the choice made in step 4 is the approval; run in the project root:
 
 ```bash
-npx skills add "leonardo-holguin/skills#v1.0.0" --skill <skill-name> --project -y
+npx skills add "leonardo-holguin/skills#v1.1.0" --skill <skill-name> --project -y
 ```
 
 - Keep the version tag: it matches this catalog. Never replace it with a branch.

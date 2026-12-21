@@ -12,12 +12,14 @@ from pathlib import Path
 NAME_RE = re.compile(r"^python-[a-z0-9]+(?:-[a-z0-9]+)*$")
 ALLOWED_FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 SCOPES = {"agnostic", "framework", "architecture"}
-ARCHITECTURE_RE = re.compile(r"^python-[a-z0-9-]+-architecture$")
 CATALOG_ROW_RE = re.compile(r"^\|\s*`?(python-[a-z0-9-]+)`?\s*\|", re.MULTILINE)
 INSTALL_RE = re.compile(r"npx skills add \"?leonardo-holguin/skills(#v\d+\.\d+\.\d+)?")
 LINK_RE = re.compile(r"\]\(([^)#]+)\)")
 FENCE_RE = re.compile(r"^(`{3,}).*?^\1", re.MULTILINE | re.DOTALL)
-CATALOG = Path("python-architecture/references/catalog.md")
+CATALOGS = {
+    "architecture": Path("python-architecture/references/catalog.md"),
+    "testing": Path("python-testing/references/types.md"),
+}
 MAX_NAME = 64
 MAX_DESCRIPTION = 1024
 MAX_COMPATIBILITY = 500
@@ -125,16 +127,29 @@ def validate(skill_dir: Path) -> tuple[list[str], list[str]]:
     return errors, warnings
 
 
-def validate_catalog(root: Path, names: set[str]) -> list[str]:
-    """Check that the architecture catalog lists exactly the existing architecture skills."""
-    catalog = root / CATALOG
+def validate_catalog(root: Path, kind: str, names: set[str]) -> list[str]:
+    """Check that a catalog lists exactly the existing `python-<name>-<kind>` skills."""
+    catalog = root / CATALOGS[kind]
     if not catalog.is_file():
         return []
     listed = set(CATALOG_ROW_RE.findall(catalog.read_text(encoding="utf-8")))
-    existing = {name for name in names if ARCHITECTURE_RE.match(name)}
+    existing = {name for name in names if re.fullmatch(rf"python-[a-z0-9-]+-{kind}", name)}
     errors = [f"{name} is missing from the catalog" for name in sorted(existing - listed)]
-    errors += [f"{name} is listed but is not an architecture skill here" for name in sorted(listed - existing)]
+    errors += [f"{name} is listed but is not a {kind} skill here" for name in sorted(listed - existing)]
     return errors
+
+
+def validate_versions(root: Path) -> list[str]:
+    """Check that every install command pins the same version tag."""
+    tags = {
+        tag: document.relative_to(root).as_posix()
+        for document in sorted(root.rglob("*.md"))
+        for tag in INSTALL_RE.findall(document.read_text(encoding="utf-8"))
+        if tag
+    }
+    if len(tags) <= 1:
+        return []
+    return ["different version tags: " + ", ".join(f"{tag} in {name}" for tag, name in sorted(tags.items()))]
 
 
 def main() -> int:
@@ -155,10 +170,17 @@ def main() -> int:
             print(f"  warning: {msg}")
         failed |= bool(errors)
 
-    if catalog_errors := validate_catalog(root, {p.name for p in skill_dirs}):
+    for kind in CATALOGS:
+        if catalog_errors := validate_catalog(root, kind, {p.name for p in skill_dirs}):
+            failed = True
+            print(f"[FAIL] {kind} catalog")
+            for msg in catalog_errors:
+                print(f"  error: {msg}")
+
+    if version_errors := validate_versions(root):
         failed = True
-        print("[FAIL] architecture catalog")
-        for msg in catalog_errors:
+        print("[FAIL] install commands")
+        for msg in version_errors:
             print(f"  error: {msg}")
 
     print(f"\n{len(skill_dirs)} skill(s) checked.")

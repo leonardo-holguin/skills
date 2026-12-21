@@ -32,4 +32,4 @@ def test_order_is_invoiced_once(modules: Modules, bus: EventBus) -> None:
     assert modules.billing.invoiced_total(order_id) == 300
 ```
 
-Place tests per module (`tests/orders/`, `tests/billing/`) so that a change runs only the affected ones first.
+Place tests per module (`tests/orders/`, `tests/billing/`; inside each type if the project splits them: `tests/unit/orders/`) so that a change runs only the affected ones first.

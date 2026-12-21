@@ -88,7 +88,7 @@ Naming, growth and several business areas: [references/structure.md](references/
 ## Enforcement
 
 1. `uv add --dev import-linter`; merge [assets/importlinter.toml](assets/importlinter.toml) into `pyproject.toml`.
-2. Copy [assets/test_architecture.py](assets/test_architecture.py) to `tests/`: it fails when the core imports third-party or I/O modules.
+2. Copy [assets/test_architecture.py](assets/test_architecture.py) to `tests/`, or to `tests/architecture/` if tests are split by type (then use `parents[2]` in `ROOT`): it fails when the core imports third-party or I/O modules.
 3. Run both in CI. Never weaken a contract to make code pass; move the code.
 
 ## Workflow

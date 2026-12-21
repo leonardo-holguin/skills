@@ -37,7 +37,7 @@ src/<package>/
 
 - A slice is one use case named with a verb: `place_order`, not `orders`.
 - One file per slice. Convert it to a package (`route.py`, `handler.py`, `queries.py`) above ~300 lines.
-- Tests mirror slices: `tests/orders/test_place_order.py`.
+- Tests mirror slices: `tests/orders/test_place_order.py`, or `tests/unit/orders/...` if the project splits tests by type.
 
 ## Rules
 
