@@ -1,4 +1,4 @@
-# Adapt the templates
+# Adapt the GitHub Actions templates
 
 ## Package manager
 

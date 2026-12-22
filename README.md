@@ -138,7 +138,7 @@ Two blocks, each with an advisor that asks, recommends and installs the rest, on
 
 | Skill | Use it for |
 | --- | --- |
-| [python-ci](skills/integrations/python-ci/SKILL.md) | GitHub Actions workflows built from what the project already has: its commands, test types and existing workflows; fast checks on each pull request, slow tests apart, one required check |
+| [python-github-actions](skills/integrations/python-github-actions/SKILL.md) | **GitHub Actions only.** Workflows built from what the project already has: its commands, test types and existing workflows; fast checks on each pull request, slow tests apart, one required check |
 | [python-sonarqube](skills/integrations/python-sonarqube/SKILL.md) | Connects the project with SonarQube through its MCP server: checks the setup and stops if it is incomplete, sends the results and coverage of your tests, collects every issue and fixes what you approve |
 
 ### General: every project

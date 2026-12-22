@@ -1,6 +1,6 @@
-# Problems
+# Problems in GitHub Actions
 
-| Symptom in CI | Usual cause |
+| Symptom in GitHub Actions | Usual cause |
 | --- | --- |
 | `No module named <package>` only in end-to-end or terminal tests | The application starts in another process and the package is not installed. `pythonpath` of `pytest` does not reach it: install the project, or set `PYTHONPATH` in the command |
 | `No module named pytest`, or the group disappears | `uv run` synchronized again: `UV_NO_SYNC: "1"` |

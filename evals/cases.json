@@ -393,14 +393,21 @@
       "id": "T34",
       "prompt": "Run our tests automatically on every pull request in GitHub.",
       "expected": [
-        "python-ci"
+        "python-github-actions"
       ]
     },
     {
       "id": "T35",
       "prompt": "Our GitHub Actions workflow takes 25 minutes and fails randomly. Improve it.",
       "expected": [
-        "python-ci"
+        "python-github-actions"
+      ]
+    },
+    {
+      "id": "T36",
+      "prompt": "Our GitLab CI pipeline takes 25 minutes. Make it faster.",
+      "expected": [
+        "none"
       ]
     }
   ],

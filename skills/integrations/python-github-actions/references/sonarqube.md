@@ -1,4 +1,4 @@
-# SonarQube in CI
+# SonarQube in GitHub Actions
 
 Only if `sonar-project.properties` exists.
 

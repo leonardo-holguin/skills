@@ -1,14 +1,23 @@
 ---
-name: python-ci
-description: Create, fix or speed up the GitHub Actions workflows (CI) of a Python project. Use when a workflow or pipeline is slow, fails randomly, or fails in CI but passes locally; when adding continuous integration or running tests automatically on pull requests; and when reviewing the security of workflows. Builds on what the project already has - its commands, test types, package manager, existing workflows and installed skills - with fast checks on every pull request, slow tests apart, one required check, pinned actions and minimum permissions.
+name: python-github-actions
+description: Create, fix or speed up the GitHub Actions workflows of a Python project. Works only with GitHub Actions, not with GitLab CI, Azure Pipelines, Jenkins, CircleCI or Bitbucket. Use when a GitHub workflow is slow, fails randomly, or fails there but passes locally; when running tests automatically on GitHub pull requests; when adding continuous integration to a project hosted on GitHub; and when reviewing the security of its workflows. Builds on the commands, test types, package manager, workflows and skills that the project already has.
 license: MIT
-compatibility: GitHub Actions only.
+compatibility: GitHub Actions only. The project must be hosted on GitHub.
 metadata:
   scope: agnostic
   python: ">=3.12"
 ---
 
-# Python CI
+# Python GitHub Actions
+
+**Only for GitHub Actions.** Everything here, templates included, uses its syntax and does not work on other platforms.
+
+| Project | Do |
+| --- | --- |
+| Hosted on GitHub, or with `.github/workflows` | Continue |
+| Another CI system (`other_ci`) and no GitHub workflows | **Stop.** Say that this skill does not cover it and ask whether the project is moving to GitHub Actions. Do not translate the templates or propose changes to the other system |
+| Both | Work only in `.github/workflows`; leave the other untouched and say so |
+| No remote, or hosted elsewhere | Ask where it will be hosted before writing |
 
 The workflow calls the commands of the project. It never contains its own version of them.
 
@@ -16,7 +25,6 @@ The workflow calls the commands of the project. It never contains its own versio
 
 - **What exists wins.** Extend the current workflows, package manager, task runner and names. Never delete or rewrite a workflow without showing the difference and getting approval.
 - Only jobs for what the project has. No tests of a type: no job, and no empty command that passes.
-- Another CI system in use (`other_ci`): **stop.** Say that this skill covers GitHub Actions only and ask whether the project is moving to it. Do not propose changes to the other system or add a second one.
 - A command fails: correct the cause or report it. Never `continue-on-error`, `|| true`, a skipped test or a lower minimum to turn it green.
 - `permissions: contents: read` for the whole workflow; more only in the job that needs it, with the reason.
 - Actions pinned by full commit, with the version as a comment. Look the commit up; never write one from memory.
