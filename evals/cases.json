@@ -317,6 +317,20 @@
       "expected": [
         "python-e2e-testing"
       ]
+    },
+    {
+      "id": "T24",
+      "prompt": "Rename the field total to amount in the response of our public orders API.",
+      "expected": [
+        "python-contract-testing"
+      ]
+    },
+    {
+      "id": "T25",
+      "prompt": "How do we make sure that a change in our API does not break the mobile app of another team?",
+      "expected": [
+        "python-contract-testing"
+      ]
     }
   ],
   "injection": [
