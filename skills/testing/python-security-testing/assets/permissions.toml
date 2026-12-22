@@ -1,0 +1,50 @@
+# Who can do what. Approved by the user; the tests come from here, never from the code.
+# 401: not signed in. 403: signed in, never allowed. 404: belongs to somebody else.
+
+["GET /health"]
+anonymous = 200
+owner = 200
+other = 200
+admin = 200
+
+["GET /orders/{order_id}"]
+anonymous = 401
+owner = 200
+other = 404
+admin = 200
+
+["POST /orders/{order_id}/cancel"]
+anonymous = 401
+owner = 200
+other = 404
+admin = 200
+
+["GET /reports"]
+anonymous = 401
+owner = 403
+other = 403
+admin = 200
+
+["PATCH /me"]
+anonymous = 401
+owner = 200
+other = 200
+admin = 200
+
+["GET /products"]
+anonymous = 401
+owner = 200
+other = 200
+admin = 200
+
+["GET /files"]
+anonymous = 401
+owner = 200
+other = 200
+admin = 200
+
+["POST /hooks"]
+anonymous = 401
+owner = 202
+other = 202
+admin = 202

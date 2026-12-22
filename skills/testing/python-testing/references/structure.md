@@ -41,13 +41,13 @@ Every active type has its own project command, `test-<type>`: `test-unit`, `test
 - Create the command when the type is activated, and add it to `test-all`. Remove both when the type is removed.
 
 ```toml
-[tool.poe.tasks.test-security]
-help = "Permissions and unsafe input"
-cmd = "pytest tests/security"
+[tool.poe.tasks.test-architecture]
+help = "Import limits"
+cmd = "pytest tests/architecture"
 
 [tool.poe.tasks.test-all]
 help = "Every active type, even if one fails"
-sequence = ["test-unit", "test-security"] # Then "coverage-report", if installed
+sequence = ["test-unit", "test-architecture"] # Then "coverage-report", if installed
 ignore_fail = "return_non_zero"
 ```
 

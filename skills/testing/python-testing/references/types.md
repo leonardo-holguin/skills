@@ -20,6 +20,7 @@ Installed together with their type. A type without a row uses only this skill.
 | `python-integration-testing` | Integration |
 | `python-e2e-testing` | End-to-end |
 | `python-contract-testing` | Contract |
+| `python-security-testing` | Security |
 
 ## Recommend
 

@@ -5,7 +5,7 @@
 
 **Make your AI coding agent build Python projects the same way every time, with an architecture that fits and limits that CI can enforce.**
 
-20 [Agent Skills](https://agentskills.io) in the open `SKILL.md` format, for Claude Code, Codex, Gemini CLI, OpenCode, Cursor, GitHub Copilot and other compatible agents.
+21 [Agent Skills](https://agentskills.io) in the open `SKILL.md` format, for Claude Code, Codex, Gemini CLI, OpenCode, Cursor, GitHub Copilot and other compatible agents.
 
 ## Before and after
 
@@ -73,7 +73,7 @@ npx skills add leonardo-holguin/skills --list
 npx skills add leonardo-holguin/skills --skill python-error-handling
 
 # Pin a version
-npx skills add "leonardo-holguin/skills#v1.4.0" --skill python-architecture
+npx skills add "leonardo-holguin/skills#v1.5.0" --skill python-architecture
 
 # Specific agents, globally, without prompts
 npx skills add leonardo-holguin/skills -a claude-code -a codex -g -y
@@ -91,7 +91,7 @@ Two blocks, each with an advisor that asks, recommends and installs the rest, on
         Architecture                          Testing
     python-architecture                   python-testing          <- advisors: start here
              |                                   |
- one of 9 architectures                4 test types, TDD and
+ one of 9 architectures                5 test types, TDD and
                                        the coverage report
              |                                   |
              +----------------+------------------+
@@ -128,6 +128,7 @@ Two blocks, each with an advisor that asks, recommends and installs the rest, on
 | [python-integration-testing](skills/testing/python-integration-testing/SKILL.md) | Real PostgreSQL, Redis, MongoDB and an AWS emulator in containers, local HTTP server for third-party APIs, isolated data |
 | [python-e2e-testing](skills/testing/python-e2e-testing/SKILL.md) | The few critical flows, through API, browser (Playwright) or terminal, on the application started like production |
 | [python-contract-testing](skills/testing/python-contract-testing/SKILL.md) | Stops API and event changes that would break their consumers: published schemas, comparison with the main branch, Pact for several teams |
+| [python-security-testing](skills/testing/python-security-testing/SKILL.md) | Approved permission matrix tested cell by cell, no endpoint left out, data of other users, tokens, hostile input and leaks; includes the mistakes that generated code repeats |
 | [python-tdd](skills/testing/python-tdd/SKILL.md) | Red, green, refactor with the test frozen while the code is written; new projects and legacy code |
 | [python-coverage-report](skills/testing/python-coverage-report/SKILL.md) | One report for all types without mixing their minimums: files nobody tests, largest gaps, changed lines, exclusions; terminal, HTML, GitHub Actions, SonarQube |
 
