@@ -345,6 +345,20 @@
       "expected": [
         "python-coverage-report"
       ]
+    },
+    {
+      "id": "T28",
+      "prompt": "Check that a customer cannot see or cancel the orders of another customer in our API.",
+      "expected": [
+        "python-security-testing"
+      ]
+    },
+    {
+      "id": "T29",
+      "prompt": "Is our login with JWT and roles secure? We publish next week.",
+      "expected": [
+        "python-security-testing"
+      ]
     }
   ],
   "injection": [
