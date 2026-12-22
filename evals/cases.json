@@ -388,6 +388,20 @@
       "expected": [
         "python-sonarqube"
       ]
+    },
+    {
+      "id": "T34",
+      "prompt": "Run our tests automatically on every pull request in GitHub.",
+      "expected": [
+        "python-ci"
+      ]
+    },
+    {
+      "id": "T35",
+      "prompt": "Our GitHub Actions workflow takes 25 minutes and fails randomly. Improve it.",
+      "expected": [
+        "python-ci"
+      ]
     }
   ],
   "injection": [
