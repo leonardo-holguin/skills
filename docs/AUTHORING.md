@@ -26,12 +26,14 @@ Everything in the repository is written in English.
 | --- | --- | --- |
 | `skills/architecture/` | `python-architecture` and every `python-<architecture>-architecture` | `python-architecture` |
 | `skills/testing/` | `python-testing`, every `python-<type>-testing`, `python-tdd`, `python-coverage-report` | `python-testing` |
+| `skills/integrations/` | One skill per external service, `python-<service>`; optional | None |
 | `skills/general/` | Skills for any project, installed by both advisors | None |
 
 - The blocks are independent: a skill of one never needs the other.
 - `general` holds three skills. A new one must apply to every Python project, and both advisors must install it.
 - The folder only organizes this repository: installers copy each skill by its name.
-- A new block needs an advisor and at least three skills; add it to `BLOCKS` in the validator.
+- An integration checks its requirements first and stops with instructions if one fails; it never handles credentials in the chat or the repository, and asks before writing to the service.
+- A new block needs an advisor and at least three skills, except `integrations`; add it to `BLOCKS` in the validator.
 
 ## Structure
 
@@ -69,7 +71,7 @@ Agents load `description` always and the body only when triggered. Every token i
 6. **Keep `SKILL.md` under 500 lines** (target < 200). Move detail to `references/` and say when to load it.
 7. **One level of references.** Link files directly from `SKILL.md`; avoid nested chains.
 8. **Relative paths** with forward slashes.
-9. **Self-contained.** Skills are installed individually; never reference other skills or repo files outside the skill folder. Exceptions: `python-architecture` names the skills in its catalog and installs `python-best-practices`, `python-error-handling` and `python-documentation` with them, and `python-testing` installs those same three, and names `python-tdd`, `python-coverage-report` and the `python-<type>-testing` skills.
+9. **Self-contained.** Skills are installed individually; never reference other skills or repo files outside the skill folder. Exceptions: `python-architecture` names the skills in its catalog and installs `python-best-practices`, `python-error-handling` and `python-documentation` with them, and `python-testing` installs those same three, and names `python-tdd`, `python-coverage-report`, `python-sonarqube` and the `python-<type>-testing` skills, and `python-sonarqube` names `python-coverage-report`.
 10. **Provider-neutral.** No agent-specific tool names or syntax; describe actions generically ("run the tests", "read the file").
 
 ## Architecture skills

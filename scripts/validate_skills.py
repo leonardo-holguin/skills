@@ -20,7 +20,7 @@ CATALOGS = {
     "architecture": Path("architecture/python-architecture/references/catalog.md"),
     "testing": Path("testing/python-testing/references/types.md"),
 }
-BLOCKS = ("general", "architecture", "testing")
+BLOCKS = ("general", "architecture", "testing", "integrations")
 MAX_NAME = 64
 MAX_DESCRIPTION = 1024
 MAX_COMPATIBILITY = 500

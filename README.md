@@ -5,7 +5,7 @@
 
 **Make your AI coding agent build Python projects the same way every time, with an architecture that fits and limits that CI can enforce.**
 
-22 [Agent Skills](https://agentskills.io) in the open `SKILL.md` format, for Claude Code, Codex, Gemini CLI, OpenCode, Cursor, GitHub Copilot and other compatible agents.
+23 [Agent Skills](https://agentskills.io) in the open `SKILL.md` format, for Claude Code, Codex, Gemini CLI, OpenCode, Cursor, GitHub Copilot and other compatible agents.
 
 ## Before and after
 
@@ -73,7 +73,7 @@ npx skills add leonardo-holguin/skills --list
 npx skills add leonardo-holguin/skills --skill python-error-handling
 
 # Pin a version
-npx skills add "leonardo-holguin/skills#v1.6.0" --skill python-architecture
+npx skills add "leonardo-holguin/skills#v1.7.0" --skill python-architecture
 
 # Specific agents, globally, without prompts
 npx skills add leonardo-holguin/skills -a claude-code -a codex -g -y
@@ -102,6 +102,7 @@ Two blocks, each with an advisor that asks, recommends and installs the rest, on
 
 - The blocks are independent: use one, the other or both, in any order.
 - Both advisors install the general skills if they are missing, after asking. You can leave them out, except best practices with tests, because the test code follows it.
+- Integrations with external services are optional; no advisor installs them.
 - Every skill also works alone.
 
 ### Block 1: Architecture
@@ -132,6 +133,12 @@ Two blocks, each with an advisor that asks, recommends and installs the rest, on
 | [python-performance-testing](skills/testing/python-performance-testing/SKILL.md) | Numeric targets you approve: queries and rows read on every change, times and load on a stable environment; refuses to load addresses you did not allow |
 | [python-tdd](skills/testing/python-tdd/SKILL.md) | Red, green, refactor with the test frozen while the code is written; new projects and legacy code |
 | [python-coverage-report](skills/testing/python-coverage-report/SKILL.md) | One report for all types without mixing their minimums: files nobody tests, largest gaps, changed lines, exclusions; terminal, HTML, GitHub Actions, SonarQube |
+
+### Integrations: only if you use the service
+
+| Skill | Use it for |
+| --- | --- |
+| [python-sonarqube](skills/integrations/python-sonarqube/SKILL.md) | Connects the project with SonarQube through its MCP server: checks the setup and stops if it is incomplete, sends the results and coverage of your tests, collects every issue and fixes what you approve |
 
 ### General: every project
 
