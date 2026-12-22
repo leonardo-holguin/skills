@@ -76,6 +76,7 @@ Agents load `description` always and the body only when triggered. Every token i
 - It must work alone: no fixtures, folders or steps from another type.
 - Take expected values from approved rules, never from the code.
 - Its test code follows `python-best-practices`, docstrings included.
+- Define its project command, `test-<type>`.
 - State its minimum: 90% of lines and branches if they mean something for the type, with its own configuration; otherwise the complete list it must cover. Keep the table "Coverage" of `types.md` in step.
 
 ## Security

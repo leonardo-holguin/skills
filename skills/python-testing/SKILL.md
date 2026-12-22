@@ -16,7 +16,7 @@ Activate the test types the user chooses, one independent folder each, with test
 
 - The user decides. Never install, create or move files before they choose the types and accept their requirements.
 - Offer only the types in [references/types.md](references/types.md). Recommend two at most to start; more tests are not better by default.
-- Each type is independent: own folder, own `conftest.py`, own dependency group, own command. Never import from another type's folder; deleting one must not break the rest.
+- Each type is independent: own folder, own `conftest.py`, own dependency group, own project command (`test-<type>`). Never import from another type's folder; deleting one must not break the rest.
 - An existing test structure wins. Adopt its folders, names and tools; never move existing tests unless asked.
 - Expected values come from an approved rule, never from running or reading the code.
 - Never change an expected value, skip or delete a test to make the suite pass.
@@ -86,7 +86,7 @@ npx skills add "leonardo-holguin/skills#v1.3.0" --project -y --skill python-best
 
 Read each installed `SKILL.md` directly. `python-best-practices` applies to all test code. Installation fails: show the error and the command, and continue only if the user agrees, with the docstring format of step 7.
 
-Follow [references/structure.md](references/structure.md). Create folders only for activated types.
+Follow [references/structure.md](references/structure.md). Create folders and `test-<type>` commands only for activated types.
 
 ### 6. Agree on the rules
 

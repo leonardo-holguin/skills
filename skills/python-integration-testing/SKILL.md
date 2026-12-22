@@ -39,11 +39,15 @@ Check that the project's code and a real service understand each other: queries,
 2. Install in the group of this test type: `pytest`, `pytest-cov`, `testcontainers[...]` with the extras needed, `pytest-httpserver` for HTTP APIs.
 3. Copy from [assets/conftest.py](assets/conftest.py) to `tests/integration/conftest.py` only the sections in use. Set image versions and imports.
 4. Copy [assets/coverage.toml](assets/coverage.toml) and list the modules that talk to services.
-5. Run the command below. The first run downloads images; warn the user.
+5. Register the project command and run it. The first run downloads images; warn the user.
 
-```bash
-pytest tests/integration --cov --cov-config=tests/integration/coverage.toml --cov-report=term-missing
+```toml
+[tool.poe.tasks.test-integration]
+help = "Integration tests with coverage; needs Docker"
+cmd = "pytest tests/integration --cov --cov-config=tests/integration/coverage.toml --cov-report=term-missing"
 ```
+
+The project has the command `test-integration`. Use its task runner (`just`, `make`, `nox`, `tox`, `hatch`, `poe`); none: `poethepoet`, which also works on Windows. For a single test call `pytest` directly: the command fails below the minimum coverage.
 
 - Import from `testcontainers.community.<service>`; the old `testcontainers.<service>` paths are deprecated.
 - Give `PostgresContainer` the project's driver; its default is `psycopg2`.

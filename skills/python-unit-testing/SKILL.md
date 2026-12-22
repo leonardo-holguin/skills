@@ -85,6 +85,15 @@ More cases, including code without an interface to replace: [references/test-dou
    pytest tests/unit --cov --cov-config=tests/unit/coverage.toml --cov-report=term-missing
    ```
 
+4. Register it as a project command:
+
+   ```toml
+   [tool.poe.tasks.test-unit]
+   help = "Unit tests with coverage"
+   cmd = "pytest tests/unit --cov --cov-config=tests/unit/coverage.toml --cov-report=term-missing"
+   ```
+
+- The project has the command `test-unit`. Use its task runner (`just`, `make`, `nox`, `tox`, `hatch`, `poe`); none: `poethepoet`, which also works on Windows. For a single test call `pytest` directly: the command fails below the minimum coverage.
 - 90% of lines **and branches**, only over code with logic.
 - `omit` lists adapters, migrations and wiring, each with its reason. Never add a file with logic to reach the number; show every new entry to the user.
 - `# pragma: no cover` needs a reason on the same line.

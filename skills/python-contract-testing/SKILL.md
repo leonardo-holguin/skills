@@ -62,12 +62,18 @@ Same name and type with another meaning (cents to euros) breaks everything and n
 
 ## Run
 
-```bash
-pytest tests/contract --cov --cov-config=tests/contract/coverage.toml --cov-report=term-missing
-python tests/contract/check_breaking.py origin/main
+```toml
+[tool.poe.tasks.test-contract]
+help = "Contracts, and comparison with the main branch"
+sequence = [
+    { cmd = "pytest tests/contract --cov --cov-config=tests/contract/coverage.toml --cov-report=term-missing" },
+    { cmd = "python tests/contract/check_breaking.py ${CONTRACT_BASE:-origin/main}" },
+]
 ```
 
-Both block the pipeline on every change. The comparison needs the main branch: `fetch-depth: 0` in GitHub Actions.
+The project has the command `test-contract`. Use its task runner (`just`, `make`, `nox`, `tox`, `hatch`, `poe`); none: `poethepoet`, which also works on Windows. For a single test call `pytest` directly: the command fails below the minimum coverage.
+
+Both steps block the pipeline on every change. The comparison needs the main branch: `fetch-depth: 0` in GitHub Actions.
 
 Coverage: 90% of lines and branches of routes, schemas and events. Below it, an endpoint is usually hidden from the document or a documented answer never occurs. Do not add modules without contract to `source_pkgs`, nor remove one to reach the figure.
 
@@ -77,6 +83,6 @@ Coverage: 90% of lines and branches of routes, schemas and events. Below it, an 
 2. Change the code.
 3. `python tests/contract/export_contracts.py` and review the difference of the files.
 4. New event version: also add an example message.
-5. Run both commands.
+5. Run `test-contract`.
 
 Finish with: contracts covered, coverage reached, changes and their compatibility, consumers to notify and what is not checked.

@@ -66,10 +66,17 @@ Independent author: this type suits an author who has not seen the code. If suba
 
 ## Run
 
-```bash
-pytest tests/e2e -m essential   # Every change
-pytest tests/e2e                # Before a release
+```toml
+[tool.poe.tasks.test-e2e-essential]
+help = "Essential flows; on every change"
+cmd = "pytest tests/e2e -m essential"
+
+[tool.poe.tasks.test-e2e]
+help = "All flows; before a release"
+cmd = "pytest tests/e2e"
 ```
+
+The project has both commands. Use its task runner (`just`, `make`, `nox`, `tox`, `hatch`, `poe`); none: `poethepoet`, which also works on Windows.
 
 Pipelines, evidence, unstable tests and smoke checks: [references/ci.md](references/ci.md).
 

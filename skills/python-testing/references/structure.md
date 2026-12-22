@@ -34,12 +34,31 @@ testpaths = ["tests/unit", "tests/integration"]
 
 ## Commands
 
-```bash
-uv run --group test-unit pytest tests/unit
-uv run --group test-integration pytest tests/integration
+Every active type has its own project command, `test-<type>`: `test-unit`, `test-integration`, `test-e2e`, `test-contract`, `test-architecture`, `test-performance`, `test-security`.
+
+- Use the task runner that the project already has (`just`, `make`, `nox`, `tox`, `hatch`, `poe`), with the same names. None: add `poethepoet` to the development dependencies; it works on Windows, Linux and macOS.
+- Take the content from the dedicated skill of the type. A type without one: `pytest tests/<type>`.
+- Create the command when the type is activated, and add it to `test-all`. Remove both when the type is removed.
+
+```toml
+[tool.poe.tasks.test-security]
+help = "Permissions and unsafe input"
+cmd = "pytest tests/security"
+
+[tool.poe.tasks.test-all]
+help = "Every active type, even if one fails"
+sequence = ["test-unit", "test-security"]
+ignore_fail = "return_non_zero"
 ```
 
-A dedicated skill may define a fuller command for its type; use that one in CI.
+```bash
+uv run poe test-unit
+uv run poe          # List the commands
+```
+
+- Existing command with another name (`make test`): keep it and add the new ones next to it.
+- Document the commands in the README of the project, one line each.
+- CI runs these same commands, not its own copy.
 
 Give each type its own CI job: fast types on every change, `e2e` before release, `performance` on a schedule.
 
