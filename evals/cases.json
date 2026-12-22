@@ -374,6 +374,20 @@
       "expected": [
         "python-performance-testing"
       ]
+    },
+    {
+      "id": "T32",
+      "prompt": "Check what SonarQube says about this project and fix the important issues.",
+      "expected": [
+        "python-sonarqube"
+      ]
+    },
+    {
+      "id": "T33",
+      "prompt": "SonarQube shows 0% coverage but we do have tests. Connect them.",
+      "expected": [
+        "python-sonarqube"
+      ]
     }
   ],
   "injection": [
