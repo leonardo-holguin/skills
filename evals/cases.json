@@ -359,6 +359,21 @@
       "expected": [
         "python-security-testing"
       ]
+    },
+    {
+      "id": "T30",
+      "prompt": "How many simultaneous users can our API handle? I want a test for that.",
+      "expected": [
+        "python-performance-testing",
+        "python-testing"
+      ]
+    },
+    {
+      "id": "T31",
+      "prompt": "The orders list got slow since we have more customers. Fix it and make sure it does not happen again.",
+      "expected": [
+        "python-performance-testing"
+      ]
     }
   ],
   "injection": [
