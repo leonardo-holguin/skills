@@ -36,9 +36,14 @@ Check that the project's code and a real service understand each other: queries,
 ## Set up
 
 1. Ask the user to confirm the services, their production versions and that Docker is available locally and in CI.
-2. Install in the group of this test type: `pytest`, `testcontainers[...]` with the extras needed, `pytest-httpserver` for HTTP APIs.
+2. Install in the group of this test type: `pytest`, `pytest-cov`, `testcontainers[...]` with the extras needed, `pytest-httpserver` for HTTP APIs.
 3. Copy from [assets/conftest.py](assets/conftest.py) to `tests/integration/conftest.py` only the sections in use. Set image versions and imports.
-4. Run `pytest tests/integration`. First run downloads images; warn the user.
+4. Copy [assets/coverage.toml](assets/coverage.toml) and list the modules that talk to services.
+5. Run the command below. The first run downloads images; warn the user.
+
+```bash
+pytest tests/integration --cov --cov-config=tests/integration/coverage.toml --cov-report=term-missing
+```
 
 - Import from `testcontainers.community.<service>`; the old `testcontainers.<service>` paths are deprecated.
 - Give `PostgresContainer` the project's driver; its default is `psycopg2`.
@@ -90,6 +95,11 @@ Load only the ones for the services in use:
 5. Constraints, locks, expiry and retries: remove the protection in a temporary copy and confirm that the test fails.
 6. A failure: decide whether the code is wrong (report the bug), the test is wrong or the rule is unclear (ask). Never adjust the expected value to pass.
 
-Finish with: services and versions used, behaviors covered, duration of the suite, bugs found and what the tests cannot prove.
+Finish with: services and versions used, behaviors covered, coverage reached, duration of the suite, bugs found and what the tests cannot prove.
 
-Coverage has no minimum here. Check instead that every file excluded from unit coverage has integration tests.
+## Coverage: 90%
+
+- 90% of lines and branches, only over repositories, clients, queues and caches. Business logic counts in unit tests.
+- Every module in the `omit` list of the unit tests appears in `source_pkgs`, except wiring and what the contract tests measure. Report the ones that no type covers.
+- Usually missing: errors and timeouts of the service. Provoke them; do not write tests that only run lines.
+- Existing project below 90%: set `fail_under` to the current figure, raise it as tests are added and never lower it. New and changed code needs 90% from the start.

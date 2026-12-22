@@ -46,7 +46,8 @@ For each rule:
 1. **Red.** Write one test that cites the rule. Create only the signature needed to import it, raising `NotImplementedError`. Run it and show the failure.
 2. **Green.** Write the least code that passes. Run the new test, then the suite of that type.
 3. **Refactor.** Remove duplication and improve names, in code or in tests, never both at once. Run the suite.
-4. Mark the rule as done and continue. New cases that appear go to the list, not into the current cycle.
+4. Coverage of the lines and branches written in this cycle is 90% or more. Below it, there is code that no rule asked for: remove it, or agree on its rule. Never add a test only to raise the figure.
+5. Mark the rule as done and continue. New cases that appear go to the list, not into the current cycle.
 
 A new test that passes at once: check that the behavior was already covered by breaking the code briefly in a copy. If it was, keep the test only if it documents a different rule.
 

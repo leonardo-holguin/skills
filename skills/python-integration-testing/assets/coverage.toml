@@ -1,0 +1,16 @@
+# Coverage of the integration tests only: the code that talks to services.
+
+[tool.coverage.run]
+branch = true
+# Packages or modules that the unit tests leave out because they need a real service
+source_pkgs = [
+    "shop.adapters",
+    "shop.orders",
+]
+# concurrency = ["thread", "greenlet"] # With SQLAlchemy async
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+skip_covered = true
+exclude_also = ["if TYPE_CHECKING:"]

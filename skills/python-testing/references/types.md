@@ -19,6 +19,7 @@ Installed together with their type. A type without a row uses only this skill.
 | `python-unit-testing` | Unit |
 | `python-integration-testing` | Integration |
 | `python-e2e-testing` | End-to-end |
+| `python-contract-testing` | Contract |
 
 ## Recommend
 
@@ -43,13 +44,29 @@ Use what the project already has. Otherwise:
 | Unit | `pytest-cov`, `pytest-randomly`, `diff-cover`; `hypothesis`, only for rules that hold for every input |
 | Integration | `testcontainers`; `pytest-httpserver` for third-party APIs |
 | End-to-end | API: `httpx`; browser: `pytest-playwright`; services: `testcontainers`, `pytest-httpserver` |
-| Contract | OpenAPI: `schemathesis`; events: `jsonschema` or the Pydantic models |
+| Contract | OpenAPI: `schemathesis`; events: `jsonschema`; comparison of versions: `oasdiff` |
 | Architecture | `import-linter` |
 | Performance | Function: `pytest-benchmark`; service: `locust` |
 | Security | Nothing: permission tests use the test client. Dependency and static scans belong in CI, not in tests |
 
 - Never replace the production database engine with SQLite in integration tests.
 - Security tests cover the project's own application in a test environment, never third-party or production systems.
+
+## Coverage
+
+90% where lines mean something for the type. Measure each type alone: a joint figure hides gaps.
+
+| Type | Minimum | Measured over |
+| --- | --- | --- |
+| Unit | 90% lines and branches | Code with logic |
+| Integration | 90% lines and branches | Repositories, clients, queues, caches |
+| Contract | 90% lines and branches | Routes, schemas, events |
+| Security | Every cell of the permission matrix | Role × operation, allowed and denied |
+| End-to-end | Every approved flow | Flows, not lines |
+| Architecture | Every agreed limit | Packages, not lines |
+| Performance | Every numeric target | Targets, not lines |
+
+Every module belongs to at least one of the first three, except wiring. Report the ones that belong to none.
 
 ## Not types
 

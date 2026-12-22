@@ -2,7 +2,7 @@
 
 ## Pipeline
 
-- Run in its own job, apart from unit tests: `pytest tests/integration`.
+- Run in its own job, apart from unit tests: with the coverage command of the skill.
 - The runner needs a container engine. GitHub-hosted Linux runners have one; Windows and macOS runners do not run Linux containers by default.
 - Pull requests from forks need no secrets, because every service is local.
 - Testcontainers removes containers at the end, even after a crash, through its `ryuk` helper. Disable it only where privileged containers are forbidden, and clean up in the pipeline.

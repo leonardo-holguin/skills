@@ -5,7 +5,7 @@
 
 **Make your AI coding agent build Python projects the same way every time, with an architecture that fits and limits that CI can enforce.**
 
-18 [Agent Skills](https://agentskills.io) in the open `SKILL.md` format, for Claude Code, Codex, Gemini CLI, OpenCode, Cursor, GitHub Copilot and other compatible agents.
+19 [Agent Skills](https://agentskills.io) in the open `SKILL.md` format, for Claude Code, Codex, Gemini CLI, OpenCode, Cursor, GitHub Copilot and other compatible agents.
 
 ## Before and after
 
@@ -67,7 +67,7 @@ npx skills add leonardo-holguin/skills --list
 npx skills add leonardo-holguin/skills --skill python-error-handling
 
 # Pin a version
-npx skills add "leonardo-holguin/skills#v1.2.0" --skill python-architecture
+npx skills add "leonardo-holguin/skills#v1.3.0" --skill python-architecture
 
 # Specific agents, globally, without prompts
 npx skills add leonardo-holguin/skills -a claude-code -a codex -g -y
@@ -103,10 +103,11 @@ Manual install: copy `skills/<skill-name>/` into your agent's skills directory (
 
 | Skill | Covers |
 | --- | --- |
-| [python-testing](skills/python-testing/SKILL.md) | Pick the test types you need, each in its own folder, with their requirements explained first. Tests come from rules you approve, not from the code, and follow `python-best-practices`, which it installs if missing |
+| [python-testing](skills/python-testing/SKILL.md) | Pick the test types you need, each in its own folder, with their requirements explained first. Tests come from rules you approve, not from the code, with 90% coverage where it applies. Also installs the base skills: best practices, error handling and documentation |
 | [python-unit-testing](skills/python-unit-testing/SKILL.md) | `pytest` with FIRST and Arrange-Act-Assert, mocks that respect real signatures, 90% line and branch coverage of code with logic |
 | [python-integration-testing](skills/python-integration-testing/SKILL.md) | Real PostgreSQL, Redis, MongoDB and an AWS emulator in containers, local HTTP server for third-party APIs, isolated data |
 | [python-e2e-testing](skills/python-e2e-testing/SKILL.md) | The few critical flows, through API, browser (Playwright) or terminal, on the application started like production |
+| [python-contract-testing](skills/python-contract-testing/SKILL.md) | Stops API and event changes that would break their consumers: published schemas, comparison with the main branch, Pact for several teams |
 | [python-tdd](skills/python-tdd/SKILL.md) | Red, green, refactor with the test frozen while the code is written; new projects and legacy code |
 
 ### Any Python project

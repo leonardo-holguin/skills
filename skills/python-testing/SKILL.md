@@ -36,7 +36,7 @@ Report in a few lines:
 
 - Test folders, runner, configuration, dependencies and CI commands.
 - **Active types:** a folder with tests, or an equivalent (marker, suite) in an existing structure.
-- Whether the `python-best-practices` skill is installed (`npx skills list`, or the agent's skills folder).
+- Which skills are installed: base ones and those of each type (`npx skills list`, or the agent's skills folder).
 - Rules already written (`docs/business-rules.md` or equivalent) and any recorded TDD decision (`AGENTS.md`, `CLAUDE.md`, contributing guide).
 
 ### 2. Choose types
@@ -56,24 +56,32 @@ Do not recommend it for prototypes, scripts or exploratory work. A decision is a
 If accepted, install the skill, then record the decision where the project keeps agent instructions, with the user's approval:
 
 ```bash
-npx skills add "leonardo-holguin/skills#v1.2.0" --skill python-tdd --project -y
+npx skills add "leonardo-holguin/skills#v1.3.0" --skill python-tdd --project -y
 ```
 
 Keep the version tag. On failure, show the error and the command; do not recreate the skill from memory.
 
 ### 4. Confirm requirements
 
-For each chosen type, state what must be true, what is missing, what will be installed or started (containers, services, test accounts) and what it costs in time and maintenance. Then ask whether to proceed. `python-best-practices` is a requirement of every type: if it is not installed, list it here, with the dedicated skill of each chosen type.
+For each chosen type, state what must be true, what is missing, what will be installed or started (containers, services, test accounts) and what it costs in time and maintenance. Then ask whether to proceed.
+
+List also the skills that step 5 will install and are missing, and say that the user can leave out the last two:
+
+| Skill | Why |
+| --- | --- |
+| Dedicated skill of each chosen type | How to write that type |
+| `python-best-practices` | Required: all test code follows it |
+| `python-error-handling` | What errors, timeouts and retries the tests must provoke |
+| `python-documentation` | Docstrings and documentation of the project |
 
 A missing requirement the user cannot meet now: leave the type inactive and say what would unlock it.
 
 ### 5. Create the structure
 
-Install what is missing first; the approval of step 4 covers it: `python-best-practices`, and the skill of each chosen type listed under "Dedicated skills" in [references/types.md](references/types.md).
+Install first what is missing and the user did not leave out; the approval of step 4 covers it. Type skills are listed under "Dedicated skills" in [references/types.md](references/types.md); pass one or several.
 
 ```bash
-npx skills add "leonardo-holguin/skills#v1.2.0" --skill python-best-practices --project -y
-npx skills add "leonardo-holguin/skills#v1.2.0" --skill <type-skill> --project -y  # Once per chosen type that has one
+npx skills add "leonardo-holguin/skills#v1.3.0" --project -y --skill python-best-practices python-error-handling python-documentation <type-skill>
 ```
 
 Read each installed `SKILL.md` directly. `python-best-practices` applies to all test code. Installation fails: show the error and the command, and continue only if the user agrees, with the docstring format of step 7.
@@ -115,7 +123,9 @@ Run each type with its own command. Classify every failure before touching anyth
 
 For critical logic, follow [references/checking-tests.md](references/checking-tests.md). Coverage alone is not evidence.
 
-Finish with: active types and commands, rules covered and not covered, bugs found, and types available for later.
+Then measure coverage: 90% of lines and branches where it applies to the type, each with its own configuration ([references/types.md](references/types.md), "Coverage"). Never reach it with tests without a rule or a meaningful assertion, nor by excluding code with logic. Existing project below 90%: start at the current figure and only raise it.
+
+Finish with: active types and commands, coverage of each, rules covered and not covered, bugs found, and types available for later.
 
 ## References
 

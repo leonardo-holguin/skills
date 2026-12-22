@@ -73,6 +73,11 @@ pytest tests/e2e                # Before a release
 
 Pipelines, evidence, unstable tests and smoke checks: [references/ci.md](references/ci.md).
 
+## Coverage
+
+- Every approved flow has a passing test: 100%, not 90%. Report it as flows covered / flows approved.
+- No minimum of lines. Reaching 90% through the whole application would need many slow tests for rules that other types already cover. Asked for it: explain this and offer to cover the gap with unit or integration tests.
+
 ## Workflow
 
 1. Read the project's conventions and existing end-to-end tests; they win.

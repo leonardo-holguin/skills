@@ -1,0 +1,19 @@
+# Coverage of the contract tests only: the code that defines what others see.
+
+[tool.coverage.run]
+branch = true
+# API routes and schemas, and published events; not the services behind them
+source_pkgs = [
+    "shop.web",
+    "shop.events",
+]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+skip_covered = true
+exclude_also = [
+    "if TYPE_CHECKING:",
+    "class .*\\(.*Protocol.*\\):",
+    "raise NotImplementedError",
+]

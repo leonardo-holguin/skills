@@ -21,7 +21,7 @@ tests/
 ```toml
 [dependency-groups]
 test-unit = ["pytest", "pytest-cov", "pytest-randomly", "diff-cover"]
-test-integration = ["pytest", "testcontainers"]
+test-integration = ["pytest", "pytest-cov", "testcontainers"]
 
 [tool.pytest.ini_options]
 addopts = ["--import-mode=importlib", "--strict-markers", "--strict-config"]
