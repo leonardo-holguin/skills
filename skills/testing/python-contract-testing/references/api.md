@@ -4,7 +4,7 @@
 
 ```python
 @schema.parametrize()
-@settings(max_examples=25, deadline=None)
+@settings(max_examples=25, deadline=None, derandomize=True)
 def test_api_follows_its_document(case: schemathesis.Case) -> None:
     """Every operation accepts and returns what the document promises."""
     case.call_and_validate()
@@ -14,6 +14,7 @@ def test_api_follows_its_document(case: schemathesis.Case) -> None:
 schema = schemathesis.openapi.from_asgi("/openapi.json", app)
 ```
 
+- `derandomize=True`: the blocking test sends the same requests every time, so it never fails for an unrelated change. Search for new failures apart, on a schedule, with a copy without it and `max_examples=500`.
 - Generates valid and invalid requests for every operation and checks status, headers and body.
 - Replace the services with in-memory versions that contain known elements, so that both `200` and `404` occur:
 
@@ -34,6 +35,7 @@ def _in_memory_services() -> Iterator[None]:
 | Undocumented status code | Declare it in `responses`. FastAPI answers 400 to a body that is not valid JSON and documents only 422 |
 | Server error | A real bug: report it |
 | Valid request rejected | A limit applied in the code and missing in the schema |
+| `true` accepted as a number | Pydantic converts it. Reject only booleans with a `BeforeValidator`; `strict=True` also rejects `1.0`, which JSON Schema allows. It changes what clients can send: ask |
 | Response does not match | Missing or wrong `response_model` |
 
 - Not FastAPI: load the file with `schemathesis.openapi.from_path` and call the application with its test client or address.

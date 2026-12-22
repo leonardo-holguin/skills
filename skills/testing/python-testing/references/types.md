@@ -54,7 +54,7 @@ Use what the project already has. Otherwise:
 
 ## Coverage
 
-90% where lines mean something for the type. Measure each type alone: a joint figure hides gaps.
+90% where lines mean something for the type. Measure each type alone: a joint figure hides gaps. `python-coverage-report` gathers them without mixing the minimums.
 
 | Type | Minimum | Measured over |
 | --- | --- | --- |

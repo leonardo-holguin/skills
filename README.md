@@ -5,7 +5,7 @@
 
 **Make your AI coding agent build Python projects the same way every time, with an architecture that fits and limits that CI can enforce.**
 
-19 [Agent Skills](https://agentskills.io) in the open `SKILL.md` format, for Claude Code, Codex, Gemini CLI, OpenCode, Cursor, GitHub Copilot and other compatible agents.
+20 [Agent Skills](https://agentskills.io) in the open `SKILL.md` format, for Claude Code, Codex, Gemini CLI, OpenCode, Cursor, GitHub Copilot and other compatible agents.
 
 ## Before and after
 
@@ -56,6 +56,12 @@ Then ask your agent:
 
 The advisor reads your repository, asks only what it cannot deduce, recommends an architecture with its cost and the runner-up, and installs the matching skill if you agree, together with best practices, error handling and documentation (you can leave any out). It often recommends none: scripts and prototypes rarely need one.
 
+For tests:
+
+> Which tests does this project need?
+
+The testing advisor shows which types fit, what each one requires and costs, and sets up only the ones you choose.
+
 <details>
 <summary>More install options</summary>
 
@@ -67,56 +73,71 @@ npx skills add leonardo-holguin/skills --list
 npx skills add leonardo-holguin/skills --skill python-error-handling
 
 # Pin a version
-npx skills add "leonardo-holguin/skills#v1.3.0" --skill python-architecture
+npx skills add "leonardo-holguin/skills#v1.4.0" --skill python-architecture
 
 # Specific agents, globally, without prompts
 npx skills add leonardo-holguin/skills -a claude-code -a codex -g -y
 ```
 
-Manual install: copy `skills/<skill-name>/` into your agent's skills directory (`.claude/skills/`, `.agents/skills/`).
+Manual install: copy `skills/<block>/<skill-name>/` into your agent's skills directory (`.claude/skills/`, `.agents/skills/`).
 
 </details>
 
 ## Skills
 
-### Choose an architecture
+Two blocks, each with an advisor that asks, recommends and installs the rest, on top of three general skills that apply to every project.
+
+```
+        Architecture                          Testing
+    python-architecture                   python-testing          <- advisors: start here
+             |                                   |
+ one of 9 architectures                4 test types, TDD and
+                                       the coverage report
+             |                                   |
+             +----------------+------------------+
+                              |
+                           General
+      best practices · error handling · documentation
+```
+
+- The blocks are independent: use one, the other or both, in any order.
+- Both advisors install the general skills if they are missing, after asking. You can leave them out, except best practices with tests, because the test code follows it.
+- Every skill also works alone.
+
+### Block 1: Architecture
 
 | Skill | Use it for |
 | --- | --- |
-| [python-architecture](skills/python-architecture/SKILL.md) | **Start here.** Recommends, installs and records the architecture; also evaluates existing projects |
+| [python-architecture](skills/architecture/python-architecture/SKILL.md) | **Start here.** Recommends, installs and records the architecture; also evaluates existing projects |
+| [python-layered-architecture](skills/architecture/python-layered-architecture/SKILL.md) | CRUD APIs, small backends, internal tools |
+| [python-vertical-slice-architecture](skills/architecture/python-vertical-slice-architecture/SKILL.md) | Many different use cases that change independently |
+| [python-hexagonal-architecture](skills/architecture/python-hexagonal-architecture/SKILL.md) | Complex rules, several entry points, replaceable integrations |
+| [python-modular-monolith-architecture](skills/architecture/python-modular-monolith-architecture/SKILL.md) | Several business areas or teams in one deployment, Django included |
+| [python-event-driven-architecture](skills/architecture/python-event-driven-architecture/SKILL.md) | Several systems reacting to the same event; AWS examples |
+| [python-pipeline-architecture](skills/architecture/python-pipeline-architecture/SKILL.md) | ETL, reports, ingestion, training, fixed LLM steps |
+| [python-mvvm-architecture](skills/architecture/python-mvvm-architecture/SKILL.md) | Desktop applications that must not freeze; PySide6 examples |
+| [python-plugin-architecture](skills/architecture/python-plugin-architecture/SKILL.md) | Tools extended by third parties |
+| [python-agentic-architecture](skills/architecture/python-agentic-architecture/SKILL.md) | A language model that chooses its next step, with limits and approvals |
 
-### Architectures
+### Block 2: Testing
 
-| Skill | Best for |
+| Skill | Use it for |
 | --- | --- |
-| [python-layered-architecture](skills/python-layered-architecture/SKILL.md) | CRUD APIs, small backends, internal tools |
-| [python-vertical-slice-architecture](skills/python-vertical-slice-architecture/SKILL.md) | Many different use cases that change independently |
-| [python-hexagonal-architecture](skills/python-hexagonal-architecture/SKILL.md) | Complex rules, several entry points, replaceable integrations |
-| [python-modular-monolith-architecture](skills/python-modular-monolith-architecture/SKILL.md) | Several business areas or teams in one deployment, Django included |
-| [python-event-driven-architecture](skills/python-event-driven-architecture/SKILL.md) | Several systems reacting to the same event; AWS examples |
-| [python-pipeline-architecture](skills/python-pipeline-architecture/SKILL.md) | ETL, reports, ingestion, training, fixed LLM steps |
-| [python-mvvm-architecture](skills/python-mvvm-architecture/SKILL.md) | Desktop applications that must not freeze; PySide6 examples |
-| [python-plugin-architecture](skills/python-plugin-architecture/SKILL.md) | Tools extended by third parties |
-| [python-agentic-architecture](skills/python-agentic-architecture/SKILL.md) | A language model that chooses its next step, with limits and approvals |
+| [python-testing](skills/testing/python-testing/SKILL.md) | **Start here.** Explains each test type and its requirements, activates the ones you pick in their own folder and command, and writes tests from rules you approve, not from the code |
+| [python-unit-testing](skills/testing/python-unit-testing/SKILL.md) | `pytest` with FIRST and Arrange-Act-Assert, mocks that respect real signatures, 90% line and branch coverage of code with logic |
+| [python-integration-testing](skills/testing/python-integration-testing/SKILL.md) | Real PostgreSQL, Redis, MongoDB and an AWS emulator in containers, local HTTP server for third-party APIs, isolated data |
+| [python-e2e-testing](skills/testing/python-e2e-testing/SKILL.md) | The few critical flows, through API, browser (Playwright) or terminal, on the application started like production |
+| [python-contract-testing](skills/testing/python-contract-testing/SKILL.md) | Stops API and event changes that would break their consumers: published schemas, comparison with the main branch, Pact for several teams |
+| [python-tdd](skills/testing/python-tdd/SKILL.md) | Red, green, refactor with the test frozen while the code is written; new projects and legacy code |
+| [python-coverage-report](skills/testing/python-coverage-report/SKILL.md) | One report for all types without mixing their minimums: files nobody tests, largest gaps, changed lines, exclusions; terminal, HTML, GitHub Actions, SonarQube |
 
-### Tests
+### General: every project
 
 | Skill | Covers |
 | --- | --- |
-| [python-testing](skills/python-testing/SKILL.md) | Pick the test types you need, each in its own folder, with their requirements explained first. Tests come from rules you approve, not from the code, with 90% coverage where it applies. Also installs the base skills: best practices, error handling and documentation |
-| [python-unit-testing](skills/python-unit-testing/SKILL.md) | `pytest` with FIRST and Arrange-Act-Assert, mocks that respect real signatures, 90% line and branch coverage of code with logic |
-| [python-integration-testing](skills/python-integration-testing/SKILL.md) | Real PostgreSQL, Redis, MongoDB and an AWS emulator in containers, local HTTP server for third-party APIs, isolated data |
-| [python-e2e-testing](skills/python-e2e-testing/SKILL.md) | The few critical flows, through API, browser (Playwright) or terminal, on the application started like production |
-| [python-contract-testing](skills/python-contract-testing/SKILL.md) | Stops API and event changes that would break their consumers: published schemas, comparison with the main branch, Pact for several teams |
-| [python-tdd](skills/python-tdd/SKILL.md) | Red, green, refactor with the test frozen while the code is written; new projects and legacy code |
-
-### Any Python project
-
-| Skill | Covers |
-| --- | --- |
-| [python-best-practices](skills/python-best-practices/SKILL.md) | Typing, design rules and strict `ruff` + `ty` + `pre-commit`, for writing and reviewing code |
-| [python-error-handling](skills/python-error-handling/SKILL.md) | Exceptions, structured logging with redaction, timeouts and retries |
-| [python-documentation](skills/python-documentation/SKILL.md) | API reference from docstrings, docs site and CI build |
+| [python-best-practices](skills/general/python-best-practices/SKILL.md) | Typing, design rules and strict `ruff` + `ty` + `pre-commit`, for writing and reviewing code |
+| [python-error-handling](skills/general/python-error-handling/SKILL.md) | Exceptions, structured logging with redaction, timeouts and retries |
+| [python-documentation](skills/general/python-documentation/SKILL.md) | API reference from docstrings, docs site and CI build |
 
 Defaults: Python 3.12+, `uv`, `ruff`, `pytest` and type hints. Your project's conventions take precedence.
 

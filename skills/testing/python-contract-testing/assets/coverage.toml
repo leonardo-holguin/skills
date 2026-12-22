@@ -2,6 +2,9 @@
 
 [tool.coverage.run]
 branch = true
+relative_files = true
+data_file = ".coverage.contract" # Each type keeps its own data; add .coverage* to .gitignore
+context = "contract"
 # API routes and schemas, and published events; not the services behind them
 source_pkgs = [
     "shop.web",

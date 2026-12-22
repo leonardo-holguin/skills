@@ -1,4 +1,4 @@
-"""Validate every skills/*/SKILL.md against the Agent Skills spec and repo rules.
+"""Validate every skills/<block>/<name>/SKILL.md against the Agent Skills spec and repo rules.
 
 Usage: python scripts/validate_skills.py [skills_dir]
 Exit code 1 if any error is found. Standard library only.
@@ -17,9 +17,10 @@ INSTALL_RE = re.compile(r"npx skills add \"?leonardo-holguin/skills(#v\d+\.\d+\.
 LINK_RE = re.compile(r"\]\(([^)#]+)\)")
 FENCE_RE = re.compile(r"^(`{3,}).*?^\1", re.MULTILINE | re.DOTALL)
 CATALOGS = {
-    "architecture": Path("python-architecture/references/catalog.md"),
-    "testing": Path("python-testing/references/types.md"),
+    "architecture": Path("architecture/python-architecture/references/catalog.md"),
+    "testing": Path("testing/python-testing/references/types.md"),
 }
+BLOCKS = ("general", "architecture", "testing")
 MAX_NAME = 64
 MAX_DESCRIPTION = 1024
 MAX_COMPATIBILITY = 500
@@ -139,6 +140,38 @@ def validate_catalog(root: Path, kind: str, names: set[str]) -> list[str]:
     return errors
 
 
+def validate_blocks(root: Path) -> list[str]:
+    """Check that skills live in a known block, and in the one that their name states."""
+    errors = [
+        f"{path.name}: unknown block; use {', '.join(BLOCKS)}"
+        for path in sorted(root.iterdir())
+        if path.name not in BLOCKS
+    ]
+    for skill_dir in sorted(root.glob("*/*")):
+        block = skill_dir.parent.name
+        if not skill_dir.is_dir():
+            errors.append(f"{block}/{skill_dir.name}: only skill folders belong here")
+        for kind in CATALOGS:
+            if skill_dir.name.endswith(f"-{kind}") and block != kind:
+                errors.append(f"{block}/{skill_dir.name}: belongs in {kind}/")
+    return errors
+
+
+def validate_readme(readme: Path, skill_dirs: list[Path]) -> list[str]:
+    """Check that the README links every skill and states how many there are."""
+    text = readme.read_text(encoding="utf-8")
+    links = [f"skills/{path.parent.name}/{path.name}/SKILL.md" for path in skill_dirs]
+    errors = [f"missing link: {link}" for link in links if link not in text]
+    errors += [
+        f"broken link: {link}"
+        for link in LINK_RE.findall(FENCE_RE.sub("", text))
+        if not re.match(r"^[a-z]+:", link) and not (readme.parent / link).exists()
+    ]
+    if f"{len(skill_dirs)} [Agent Skills]" not in text:
+        errors.append(f"the number of skills is not {len(skill_dirs)}")
+    return errors
+
+
 def validate_versions(root: Path) -> list[str]:
     """Check that every install command pins the same version tag."""
     tags = {
@@ -153,8 +186,9 @@ def validate_versions(root: Path) -> list[str]:
 
 
 def main() -> int:
-    root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "skills"
-    skill_dirs = sorted(p for p in root.iterdir() if p.is_dir())
+    repository = Path(__file__).resolve().parent.parent
+    root = Path(sys.argv[1]) if len(sys.argv) > 1 else repository / "skills"
+    skill_dirs = sorted(p for p in root.glob("*/*") if p.is_dir())
     if not skill_dirs:
         print("No skills found.")
         return 0
@@ -163,7 +197,7 @@ def main() -> int:
     for skill_dir in skill_dirs:
         errors, warnings = validate(skill_dir)
         status = "FAIL" if errors else "OK"
-        print(f"[{status}] {skill_dir.name}")
+        print(f"[{status}] {skill_dir.parent.name}/{skill_dir.name}")
         for msg in errors:
             print(f"  error: {msg}")
         for msg in warnings:
@@ -175,6 +209,16 @@ def main() -> int:
             failed = True
             print(f"[FAIL] {kind} catalog")
             for msg in catalog_errors:
+                print(f"  error: {msg}")
+
+    checks = {"blocks": validate_blocks(root)}
+    if len(sys.argv) == 1:
+        checks["README.md"] = validate_readme(repository / "README.md", skill_dirs)
+    for title, messages in checks.items():
+        if messages:
+            failed = True
+            print(f"[FAIL] {title}")
+            for msg in messages:
                 print(f"  error: {msg}")
 
     if version_errors := validate_versions(root):

@@ -47,7 +47,7 @@ cmd = "pytest tests/security"
 
 [tool.poe.tasks.test-all]
 help = "Every active type, even if one fails"
-sequence = ["test-unit", "test-security"]
+sequence = ["test-unit", "test-security"] # Then "coverage-report", if installed
 ignore_fail = "return_non_zero"
 ```
 

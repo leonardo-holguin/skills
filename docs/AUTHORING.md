@@ -20,10 +20,23 @@ Everything in the repository is written in English.
 - Folder name must equal the `name` field.
 - Name the framework/architecture only when the rules depend on it.
 
+## Blocks
+
+| Folder | Contains | Advisor |
+| --- | --- | --- |
+| `skills/architecture/` | `python-architecture` and every `python-<architecture>-architecture` | `python-architecture` |
+| `skills/testing/` | `python-testing`, every `python-<type>-testing`, `python-tdd`, `python-coverage-report` | `python-testing` |
+| `skills/general/` | Skills for any project, installed by both advisors | None |
+
+- The blocks are independent: a skill of one never needs the other.
+- `general` holds three skills. A new one must apply to every Python project, and both advisors must install it.
+- The folder only organizes this repository: installers copy each skill by its name.
+- A new block needs an advisor and at least three skills; add it to `BLOCKS` in the validator.
+
 ## Structure
 
 ```
-skills/python-<name>/
+skills/<block>/python-<name>/
 ├── SKILL.md        # Required. Frontmatter + instructions
 ├── references/     # Optional. Detailed docs loaded on demand
 ├── scripts/        # Optional. Executable helpers
@@ -56,12 +69,12 @@ Agents load `description` always and the body only when triggered. Every token i
 6. **Keep `SKILL.md` under 500 lines** (target < 200). Move detail to `references/` and say when to load it.
 7. **One level of references.** Link files directly from `SKILL.md`; avoid nested chains.
 8. **Relative paths** with forward slashes.
-9. **Self-contained.** Skills are installed individually; never reference other skills or repo files outside the skill folder. Exceptions: `python-architecture` names the skills in its catalog and installs `python-best-practices`, `python-error-handling` and `python-documentation` with them, and `python-testing` installs those same three, and names `python-tdd` and the `python-<type>-testing` skills.
+9. **Self-contained.** Skills are installed individually; never reference other skills or repo files outside the skill folder. Exceptions: `python-architecture` names the skills in its catalog and installs `python-best-practices`, `python-error-handling` and `python-documentation` with them, and `python-testing` installs those same three, and names `python-tdd`, `python-coverage-report` and the `python-<type>-testing` skills.
 10. **Provider-neutral.** No agent-specific tool names or syntax; describe actions generically ("run the tests", "read the file").
 
 ## Architecture skills
 
-`python-architecture` recommends and installs the skills listed in [its catalog](../skills/python-architecture/references/catalog.md). When adding, renaming or removing a `python-<architecture>-architecture` skill:
+`python-architecture` recommends and installs the skills listed in [its catalog](../skills/architecture/python-architecture/references/catalog.md). When adding, renaming or removing a `python-<architecture>-architecture` skill:
 
 - Update its catalog row in the same change; the validator fails if folders and catalog differ.
 - Place the row in the group of the question it answers, and add a case and its closest alternative to `references/selection.md` and `references/questions.md`.
@@ -72,11 +85,12 @@ Agents load `description` always and the body only when triggered. Every token i
 
 `python-testing` activates test types and suggests `python-tdd`. When adding a `python-<type>-testing` skill:
 
-- Add it to "Dedicated skills" in `skills/python-testing/references/types.md`; the validator fails if they differ. The type must be a row of that file; techniques (property-based, mutation, snapshots) are not types.
+- Add it to "Dedicated skills" in `skills/testing/python-testing/references/types.md`; the validator fails if they differ. The type must be a row of that file; techniques (property-based, mutation, snapshots) are not types.
 - It must work alone: no fixtures, folders or steps from another type.
 - Take expected values from approved rules, never from the code.
 - Its test code follows `python-best-practices`, docstrings included.
 - Define its project command, `test-<type>`.
+- Measured by lines: its `coverage.toml` sets `data_file = ".coverage.<type>"`, `context` and `relative_files`, which `python-coverage-report` reads.
 - State its minimum: 90% of lines and branches if they mean something for the type, with its own configuration; otherwise the complete list it must cover. Keep the table "Coverage" of `types.md` in step.
 
 ## Security
@@ -88,13 +102,13 @@ Agents load `description` always and the body only when triggered. Every token i
 
 ## Releases
 
-1. Update the tag in the install commands of `skills/python-architecture/SKILL.md` and `skills/python-testing/SKILL.md`; the validator fails if they differ.
+1. Update the tag in the install commands of `skills/architecture/python-architecture/SKILL.md` and `skills/testing/python-testing/SKILL.md`; the validator fails if they differ.
 2. Commit, then create that same tag (`vX.Y.Z`) on the commit.
 3. Push the commit and the tag together: `git push --atomic origin main vX.Y.Z`. Without the tag, the advisors cannot install.
 
 ## Checklist
 
-- [ ] Name follows the pattern and matches the folder
+- [ ] Name follows the pattern and matches the folder, inside the right block
 - [ ] Description says what + when
 - [ ] Body is rules-first, no filler
 - [ ] Baseline stated if it differs from Python 3.12+, uv, ruff, pytest

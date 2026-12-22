@@ -2,6 +2,9 @@
 
 [tool.coverage.run]
 branch = true
+relative_files = true
+data_file = ".coverage.integration" # Each type keeps its own data; add .coverage* to .gitignore
+context = "integration"
 # Packages or modules that the unit tests leave out because they need a real service
 source_pkgs = [
     "shop.adapters",

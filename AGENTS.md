@@ -3,7 +3,7 @@
 Repository of Python Agent Skills distributed via `npx skills`.
 
 - All content in English.
-- Skills live in `skills/<name>/SKILL.md`; nothing else in `skills/`.
+- Skills live in `skills/<block>/<name>/SKILL.md`; nothing else in `skills/`. Blocks: `architecture` and `testing`, each with its advisor (`python-architecture`, `python-testing`), and `general`, whose three skills apply to every project.
 - Follow [docs/AUTHORING.md](docs/AUTHORING.md) for naming, frontmatter and writing rules.
 - New skills start from [templates/SKILL.template.md](templates/SKILL.template.md).
 - Optimize skill text for tokens: rules over prose, no filler.

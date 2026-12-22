@@ -2,6 +2,9 @@
 
 [tool.coverage.run]
 branch = true
+relative_files = true
+data_file = ".coverage.unit" # Each type keeps its own data; add .coverage* to .gitignore
+context = "unit"
 source = ["src"]
 # Code without logic to unit test. Justify every entry; integration tests cover it.
 omit = [
