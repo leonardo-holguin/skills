@@ -1,4 +1,5 @@
-# Who can do what. Approved by the user; the tests come from here, never from the code.
+# PROPOSAL. After the user approves it, replace this line with: Approved on YYYY-MM-DD
+# Who can do what. The tests come from here, never from the code.
 # 401: not signed in. 403: signed in, never allowed. 404: belongs to somebody else.
 
 ["GET /health"]

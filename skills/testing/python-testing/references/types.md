@@ -21,6 +21,7 @@ Installed together with their type. A type without a row uses only this skill.
 | `python-e2e-testing` | End-to-end |
 | `python-contract-testing` | Contract |
 | `python-security-testing` | Security |
+| `python-performance-testing` | Performance |
 
 ## Recommend
 
@@ -47,7 +48,7 @@ Use what the project already has. Otherwise:
 | End-to-end | API: `httpx`; browser: `pytest-playwright`; services: `testcontainers`, `pytest-httpserver` |
 | Contract | OpenAPI: `schemathesis`; events: `jsonschema`; comparison of versions: `oasdiff` |
 | Architecture | `import-linter` |
-| Performance | Function: `pytest-benchmark`; service: `locust` |
+| Performance | Queries and rows: `testcontainers`; function: `pytest-benchmark`; service: `locust` |
 | Security | Nothing: permission tests use the test client. Dependency and static scans belong in CI, not in tests |
 
 - Never replace the production database engine with SQLite in integration tests.

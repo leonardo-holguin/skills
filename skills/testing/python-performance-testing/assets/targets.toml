@@ -1,0 +1,25 @@
+# PROPOSAL. After the user approves it, replace this line with: Approved on YYYY-MM-DD
+# The tests come from here, never from what the code achieves today.
+
+[data] # Volume expected in production within a year
+customers = 500
+orders = 100_000
+items_per_order = 3
+
+[queries.recent_orders] # Per call; the same on every machine
+statements = 2
+rows_read = 200 # Returns 20 orders and their 60 items
+
+[functions.repeated]
+input_size = 20_000
+p95_ms = 20
+
+[load]
+allowed_hosts = ["http://127.0.0.1:8000"] # Never production or systems of others
+users = 20
+requests_per_second = 60
+seconds = 10
+error_rate = 0.01
+
+[load.p95_ms]
+"GET /orders" = 100
