@@ -58,7 +58,7 @@ uv run poe          # List the commands
 
 - Existing command with another name (`make test`): keep it and add the new ones next to it.
 - Document the commands in the README of the project, one line each.
-- CI runs these same commands, not its own copy.
+- CI runs these same commands, not its own copy. The `python-ci` skill builds the workflows from them.
 
 Give each type its own CI job: fast types on every change, `e2e` before release, `performance` on a schedule.
 

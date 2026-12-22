@@ -5,7 +5,7 @@
 
 **Make your AI coding agent build Python projects the same way every time, with an architecture that fits and limits that CI can enforce.**
 
-23 [Agent Skills](https://agentskills.io) in the open `SKILL.md` format, for Claude Code, Codex, Gemini CLI, OpenCode, Cursor, GitHub Copilot and other compatible agents.
+24 [Agent Skills](https://agentskills.io) in the open `SKILL.md` format, for Claude Code, Codex, Gemini CLI, OpenCode, Cursor, GitHub Copilot and other compatible agents.
 
 ## Before and after
 
@@ -73,7 +73,7 @@ npx skills add leonardo-holguin/skills --list
 npx skills add leonardo-holguin/skills --skill python-error-handling
 
 # Pin a version
-npx skills add "leonardo-holguin/skills#v1.7.0" --skill python-architecture
+npx skills add "leonardo-holguin/skills#v1.8.0" --skill python-architecture
 
 # Specific agents, globally, without prompts
 npx skills add leonardo-holguin/skills -a claude-code -a codex -g -y
@@ -138,6 +138,7 @@ Two blocks, each with an advisor that asks, recommends and installs the rest, on
 
 | Skill | Use it for |
 | --- | --- |
+| [python-ci](skills/integrations/python-ci/SKILL.md) | GitHub Actions workflows built from what the project already has: its commands, test types and existing workflows; fast checks on each pull request, slow tests apart, one required check |
 | [python-sonarqube](skills/integrations/python-sonarqube/SKILL.md) | Connects the project with SonarQube through its MCP server: checks the setup and stops if it is incomplete, sends the results and coverage of your tests, collects every issue and fixes what you approve |
 
 ### General: every project
