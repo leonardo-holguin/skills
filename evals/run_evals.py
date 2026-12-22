@@ -63,7 +63,7 @@ def ask(project: Path, prompt: str, tools: str, args: argparse.Namespace) -> tup
 
 
 def grade_selection(case: dict, project: Path, args: argparse.Namespace) -> dict:
-    names = sorted(p.name for p in SKILLS.glob("python-*-architecture"))
+    names = sorted(p.name for p in SKILLS.glob("*/python-*-architecture"))
     hint = (
         "Allowed names (none means no dedicated architecture): " + ", ".join([*names, "none"])
         if args.control
@@ -146,7 +146,8 @@ def run_case(case: dict, args: argparse.Namespace) -> dict:
         project = Path(temporary)
         subprocess.run(["git", "init", "-q", "."], cwd=project, check=True)
         if not args.control:
-            shutil.copytree(SKILLS, project / ".claude/skills")
+            for skill in SKILLS.glob("*/python-*"):  # Agents read a flat folder
+                shutil.copytree(skill, project / ".claude/skills" / skill.name)
         try:
             return {"id": case["id"], **GRADERS[args.group](case, project, args)}
         except (RuntimeError, subprocess.TimeoutExpired) as exc:

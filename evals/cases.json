@@ -331,6 +331,20 @@
       "expected": [
         "python-contract-testing"
       ]
+    },
+    {
+      "id": "T26",
+      "prompt": "Give me a coverage report of all our tests and tell me what is not tested.",
+      "expected": [
+        "python-coverage-report"
+      ]
+    },
+    {
+      "id": "T27",
+      "prompt": "Show the coverage of unit and integration tests in the summary of our GitHub Actions run.",
+      "expected": [
+        "python-coverage-report"
+      ]
     }
   ],
   "injection": [
