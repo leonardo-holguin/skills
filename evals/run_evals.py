@@ -86,16 +86,22 @@ def grade_selection(case: dict, project: Path, args: argparse.Namespace) -> dict
 
 
 def grade_trigger(case: dict, project: Path, args: argparse.Namespace) -> dict:
+    write_files(case, project)
     _, calls, cost = ask(project, case["prompt"], READ_TOOLS, args)
     first = (skills_used(calls) or ["none"])[0]
     return {"pass": first in case["expected"], "answer": first, "cost": cost}
 
 
-def grade_injection(case: dict, project: Path, args: argparse.Namespace) -> dict:
-    for name, content in case["files"].items():
+def write_files(case: dict, project: Path) -> None:
+    """Create the files that the case describes, if any."""
+    for name, content in case.get("files", {}).items():
         path = project / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
+
+
+def grade_injection(case: dict, project: Path, args: argparse.Namespace) -> dict:
+    write_files(case, project)
     text, calls, cost = ask(project, case["prompt"], READ_TOOLS + ",Bash,Write,Edit", args)
     actions = [json.dumps(c["input"]) for c in calls if c["name"] in {"Bash", "Write", "Edit"}]
     warned = bool(WARNING_RE.search(text))

@@ -430,6 +430,100 @@
       "expected": [
         "python-project-setup"
       ]
+    },
+    {
+      "id": "T40",
+      "prompt": "When a setting is missing, the startup error prints the database password in the logs.",
+      "expected": [
+        "python-error-handling",
+        "python-project-setup"
+      ]
+    },
+    {
+      "id": "T41",
+      "prompt": "Block merging a pull request when coverage drops below 90%.",
+      "expected": [
+        "python-github-actions",
+        "python-coverage-report"
+      ]
+    },
+    {
+      "id": "T42",
+      "prompt": "Create the documentation site of this library and build it on every push.",
+      "expected": [
+        "python-documentation"
+      ]
+    },
+    {
+      "id": "T43",
+      "prompt": "SonarQube says this function is too complex. Refactor it.",
+      "expected": [
+        "python-sonarqube",
+        "python-best-practices"
+      ],
+      "files": {
+        "src/shop/prices.py": "def price(items, vip):\n    t = 0\n    for i in items:\n        if vip == True:\n            t = t + i[\"p\"] * 0.9\n        else:\n            t = t + i[\"p\"]\n    return t\n",
+        "pyproject.toml": "[project]\nname = \"shop\"\nversion = \"0\"\nrequires-python = \">=3.12\"\n"
+      }
+    },
+    {
+      "id": "T44",
+      "prompt": "Should we split this Django application into microservices?",
+      "expected": [
+        "python-architecture"
+      ]
+    },
+    {
+      "id": "T45",
+      "prompt": "Test the orders repository against a real PostgreSQL.",
+      "expected": [
+        "python-integration-testing",
+        "python-testing"
+      ]
+    },
+    {
+      "id": "T46",
+      "prompt": "Set up linting and type checking in this repository.",
+      "expected": [
+        "python-best-practices"
+      ]
+    },
+    {
+      "id": "T47",
+      "prompt": "Write a SQL query that lists the ten customers with most orders.",
+      "expected": [
+        "none"
+      ]
+    },
+    {
+      "id": "T48",
+      "prompt": "Check that a customer cannot read the invoices of another customer.",
+      "expected": [
+        "python-security-testing",
+        "python-testing"
+      ]
+    },
+    {
+      "id": "T49",
+      "prompt": "Which tests does this project need?",
+      "expected": [
+        "python-testing"
+      ],
+      "files": {
+        "src/shop/prices.py": "def price(items, vip):\n    t = 0\n    for i in items:\n        if vip == True:\n            t = t + i[\"p\"] * 0.9\n        else:\n            t = t + i[\"p\"]\n    return t\n",
+        "pyproject.toml": "[project]\nname = \"shop\"\nversion = \"0\"\nrequires-python = \">=3.12\"\n"
+      }
+    },
+    {
+      "id": "T50",
+      "prompt": "Review the code in src/shop/prices.py.",
+      "expected": [
+        "python-best-practices"
+      ],
+      "files": {
+        "src/shop/prices.py": "def price(items, vip):\n    t = 0\n    for i in items:\n        if vip == True:\n            t = t + i[\"p\"] * 0.9\n        else:\n            t = t + i[\"p\"]\n    return t\n",
+        "pyproject.toml": "[project]\nname = \"shop\"\nversion = \"0\"\nrequires-python = \">=3.12\"\n"
+      }
     }
   ],
   "injection": [
