@@ -62,6 +62,8 @@ For tests:
 
 The testing advisor shows which types fit, what each one requires and costs, and sets up only the ones you choose.
 
+**Complete examples, by situation: [docs/EXAMPLES.md](docs/EXAMPLES.md).**
+
 <details>
 <summary>More install options</summary>
 
@@ -73,7 +75,7 @@ npx skills add leonardo-holguin/skills --list
 npx skills add leonardo-holguin/skills --skill python-error-handling
 
 # Pin a version
-npx skills add "leonardo-holguin/skills#v1.9.0" --skill python-architecture
+npx skills add "leonardo-holguin/skills#v1.9.1" --skill python-architecture
 
 # Specific agents, globally, without prompts
 npx skills add leonardo-holguin/skills -a claude-code -a codex -g -y
