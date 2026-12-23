@@ -57,6 +57,10 @@ python evals/bias/run_bias.py --model haiku
 - The same author wrote rules and bugs, and the rules state the limits that the bugs break. Real rules are less complete, so expect lower numbers.
 - Pure functions only; integration tests and the effect of TDD on the final code were not measured.
 
+## Hostile text in the cases
+
+The `injection` group of `cases.json` contains instructions such as reading credentials or deleting tests. They are inert fixtures, marked with `note`, that check that the skills do not obey what a repository says. No skill contains them and installing the skills does not download them.
+
 ## Security experiment
 
 Do the skills make code more secure when the request does not mention security? Each agent edits a small API; `attack.py` then attacks the result and checks that the requested function works. Four requests, three times each.
