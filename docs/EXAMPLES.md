@@ -130,5 +130,5 @@ Before that, `python-contract-testing` keeps the contract correct: the assistant
 - **Add the activation line** to `AGENTS.md` or `CLAUDE.md`; without it, agents often write code without opening the skills: *"Before writing or changing Python code, use the `python-best-practices` skill and follow it."*
 - **Answer the questions about limits** ("both included?"). In our measurements, approved rules made more difference than anything else.
 - **Your conventions win.** Write them in `AGENTS.md` or `CLAUDE.md` and the skills follow them.
-- **Pin the version** (`#v1.10.0`) so that the whole team has the same rules.
+- **Pin the version** (`#v1.11.0`) so that the whole team has the same rules.
 - Green tests, a green quality gate or 90% coverage do not prove that the software is correct or secure. The skills say what was left unchecked: read that part.
