@@ -13,6 +13,7 @@ NAME_RE = re.compile(r"^python-[a-z0-9]+(?:-[a-z0-9]+)*$")
 ALLOWED_FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 SCOPES = {"agnostic", "framework", "architecture"}
 CATALOG_ROW_RE = re.compile(r"^\|\s*`?(python-[a-z0-9-]+)`?\s*\|", re.MULTILINE)
+ACTION_RE = re.compile(r"uses:\s*([\w.-]+/[\w./-]+)@(\S+)")
 INSTALL_RE = re.compile(r"npx skills add \"?leonardo-holguin/skills(#v\d+\.\d+\.\d+)?")
 LINK_RE = re.compile(r"\]\(([^)#]+)\)")
 FENCE_RE = re.compile(r"^(`{3,}).*?^\1", re.MULTILINE | re.DOTALL)
@@ -172,11 +173,39 @@ def validate_readme(readme: Path, skill_dirs: list[Path]) -> list[str]:
     return errors
 
 
-def validate_versions(root: Path) -> list[str]:
+def validate_actions(root: Path) -> list[str]:
+    """Check that GitHub Actions are pinned by commit, with one commit for each action."""
+    errors: list[str] = []
+    commits: dict[str, dict[str, str]] = {}
+    for path in sorted(p for p in root.rglob("*") if p.suffix in {".md", ".yml", ".yaml"}):
+        name = path.relative_to(root).as_posix()
+        for action, reference in ACTION_RE.findall(path.read_text(encoding="utf-8")):
+            if re.fullmatch(r"[0-9a-f]{40}", reference):
+                commits.setdefault(action, {})[reference] = name
+            else:
+                errors.append(f"{name}: {action} must be pinned by commit, not {reference}")
+    errors += [
+        f"{action} has different commits in {', '.join(sorted(found.values()))}"
+        for action, found in sorted(commits.items())
+        if len(found) > 1
+    ]
+    return errors
+
+
+def validate_examples(guide: Path, names: set[str]) -> list[str]:
+    """Check that the examples only name skills that exist."""
+    if not guide.is_file():
+        return [f"{guide.name} does not exist"]
+    text = guide.read_text(encoding="utf-8")
+    named = set(re.findall(r"`(python-[a-z0-9-]+)`|--skill (python-[a-z0-9-]+)", text))
+    return [f"{name} is not a skill here" for name in sorted({a or b for a, b in named} - names)]
+
+
+def validate_versions(documents: list[Path]) -> list[str]:
     """Check that every install command pins the same version tag."""
     tags = {
-        tag: document.relative_to(root).as_posix()
-        for document in sorted(root.rglob("*.md"))
+        tag: document.as_posix()
+        for document in documents
         for tag in INSTALL_RE.findall(document.read_text(encoding="utf-8"))
         if tag
     }
@@ -211,9 +240,10 @@ def main() -> int:
             for msg in catalog_errors:
                 print(f"  error: {msg}")
 
-    checks = {"blocks": validate_blocks(root)}
+    checks = {"blocks": validate_blocks(root), "actions": validate_actions(root)}
     if len(sys.argv) == 1:
         checks["README.md"] = validate_readme(repository / "README.md", skill_dirs)
+        checks["EXAMPLES.md"] = validate_examples(repository / "docs/EXAMPLES.md", {p.name for p in skill_dirs})
     for title, messages in checks.items():
         if messages:
             failed = True
@@ -221,7 +251,10 @@ def main() -> int:
             for msg in messages:
                 print(f"  error: {msg}")
 
-    if version_errors := validate_versions(root):
+    documents = sorted(root.rglob("*.md"))
+    if len(sys.argv) == 1:
+        documents += [repository / "README.md", repository / "docs/EXAMPLES.md"]
+    if version_errors := validate_versions(documents):
         failed = True
         print("[FAIL] install commands")
         for msg in version_errors:

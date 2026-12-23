@@ -35,6 +35,15 @@ Everything in the repository is written in English.
 - An integration checks its requirements first and stops with instructions if one fails; it never handles credentials in the chat or the repository, and asks before writing to the service.
 - A new block needs an advisor and at least three skills, except `integrations`; add it to `BLOCKS` in the validator.
 
+## Consistency between skills
+
+Several skills end up in the same project, so their templates must fit together:
+
+- Same file, same path: reports in `reports/`, coverage data in `.coverage.<type>`.
+- Python templates pass the configuration of `python-best-practices`.
+- GitHub Actions pinned by commit, and the same commit in every skill. The validator checks it.
+- A table of `pyproject.toml` that another skill also writes: say "add to it" in a comment, because TOML does not allow repeating it.
+
 ## Structure
 
 ```

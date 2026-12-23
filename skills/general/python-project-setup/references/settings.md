@@ -14,6 +14,7 @@ Template: [../assets/config.py](../assets/config.py), with `uv add pydantic-sett
 - No default for what must be decided in each environment (addresses, secrets, environment name). Default only for what is safe anywhere.
 - `extra="ignore"` also hides a misspelled optional name. That is why what matters is required.
 - `.env` is only for development. Production uses the variables or secret store of its platform.
+- Functions without an entry point (AWS Lambda): create `Settings()` inside the cached function that opens the connections, instead of reading `os.environ` there.
 - Libraries have no settings: they receive arguments.
 - Another settings library in use (`environ`, `dynaconf`, Django settings): keep it and apply the same rules.
 

@@ -21,6 +21,7 @@ forbidden_modules = ["PySide6"]
 "PySide6.QtWidgets".msg = "Widgets belong in views/"
 "PySide6.QtGui".msg = "GUI types belong in views/"
 
+# This table or the "tests" key already exists: add the codes to it, never repeat it.
 [tool.ruff.lint.per-file-ignores]
 "src/notes/{views/**,main.py}" = ["TID251"]
 "tests/**/*.py" = ["TID251"]

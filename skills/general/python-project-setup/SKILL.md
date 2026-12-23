@@ -46,7 +46,7 @@ Show the files to create or change, the commands, and this table without the row
 | --- | --- | --- |
 | `python-best-practices` | `ruff`, types and `pre-commit` | Step 5 |
 | `python-error-handling` | Errors and logging of the first code | Step 5 |
-| `python-documentation` | Docstrings, README | Step 5 |
+| `python-documentation` | Format of docstrings. Its site, only if the user asks for it | Step 5 |
 | `python-architecture` | Structure of `src/` | Step 6 |
 | `python-testing` | Types of tests and `test-<type>` commands | Step 6 |
 | `python-github-actions` | Only if hosted on GitHub | Step 6 |
@@ -54,7 +54,7 @@ Show the files to create or change, the commands, and this table without the row
 Install the missing ones, in the root of the project:
 
 ```bash
-npx skills add "leonardo-holguin/skills#v1.9.0" --project -y --skill python-best-practices python-error-handling python-documentation python-architecture python-testing python-github-actions
+npx skills add "leonardo-holguin/skills#v1.9.1" --project -y --skill python-best-practices python-error-handling python-documentation python-architecture python-testing python-github-actions
 ```
 
 Keep the version tag and remove what the user left out. It fails: show the error and the command, continue with the base, and list what is pending. Never recreate a skill from memory.

@@ -41,7 +41,7 @@ One suite without types: `pytest --cov --cov-branch --cov-report=term-missing`, 
 
    It also needs `fail_under`, and the reason of each `omit` entry as a comment on its line.
 3. Copy [assets/coverage_report.py](assets/coverage_report.py) to `tests/coverage_report.py`. Adjust `SOURCE` if the code is not in `src/`.
-4. Add `coverage` and `diff-cover` to the development dependencies, and `.coverage*`, `htmlcov/` and `coverage.xml` to `.gitignore`. Exclude `.coveragerc` from that pattern if the project has one.
+4. Add `coverage` and `diff-cover` to the development dependencies, and `.coverage*`, `htmlcov/` and `reports/` to `.gitignore`. Exclude `.coveragerc` from that pattern if the project has one.
 5. Register the project command, with its task runner; none: `poethepoet`.
 
    ```toml

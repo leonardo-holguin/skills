@@ -13,7 +13,7 @@ Generate documentation where docstrings are the single source of API truth and h
 
 ## Rules
 
-- Act only when the user asks. Never update docs automatically after code changes.
+- Create documentation pages or a site only when the user asks. Never update docs automatically after code changes.
 - Write all documentation in English unless the user requests another language.
 - Never duplicate docstring content in Markdown; link to the API reference instead.
 - Document only the public API (no `_private` names). Ask before including internal modules or members.
@@ -51,7 +51,7 @@ No style yet: `google`. Docstrings then use these sections when applicable: `Arg
 2. Copy [assets/zensical.toml](assets/zensical.toml) to the project root; fill placeholders; set `paths` to `["src"]` or `["."]`.
 3. Copy [scripts/gen_api_pages.py](scripts/gen_api_pages.py) to `scripts/gen_api_pages.py` in the project.
 4. Create `docs/index.md` and project pages per [references/project-docs.md](references/project-docs.md).
-5. Copy [assets/docs-workflow.yml](assets/docs-workflow.yml) to `.github/workflows/docs.yml`.
+5. Hosted on GitHub: copy [assets/docs-workflow.yml](assets/docs-workflow.yml) to `.github/workflows/docs.yml`. Existing workflows: follow their style. Another platform: run the same three commands in its pipeline, with approval.
 6. Add `site/` to `.gitignore`.
 
 ### Generate or update

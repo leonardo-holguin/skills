@@ -1,6 +1,6 @@
 ---
 name: python-error-handling
-description: Error handling, logging and resilience for Python services, libraries and CLIs - exception hierarchies, raising, catching and translating errors, structured logging with context and redaction, timeouts and retries with tenacity. Use when designing exceptions, writing or reviewing try/except blocks, setting up or fixing logging, calling networks or external services, adding retries, timeouts or backoff, or debugging swallowed or duplicated errors.
+description: Error handling, logging and resilience for Python services, libraries and CLIs - exception hierarchies, raising, catching and translating errors, structured logging with context and redaction, timeouts and retries with tenacity. Use when designing exceptions, writing or reviewing try/except blocks, setting up or fixing logging, calling networks or external services, adding retries, timeouts or backoff, debugging swallowed or duplicated errors, or when logs or error messages show passwords, tokens or personal data.
 license: MIT
 metadata:
   scope: agnostic

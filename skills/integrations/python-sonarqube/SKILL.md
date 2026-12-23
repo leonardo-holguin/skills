@@ -1,6 +1,6 @@
 ---
 name: python-sonarqube
-description: Connect a Python project with SonarQube (Server, Community Build or Cloud) through its official MCP server. Verifies the MCP server, the token, the project configuration and a current analysis, and stops with instructions if something is missing; sends coverage and results of every test type and ruff findings to SonarQube; collects quality gate, issues, hotspots, coverage and duplications, and fixes what the user approves. Use when the user mentions SonarQube, SonarCloud, Sonar issues, a quality gate or sonar-project.properties, or asks to analyze the project or send test measurements to it.
+description: Connect a Python project with SonarQube (Server, Community Build or Cloud) through its official MCP server. Verifies the MCP server, the token, the project configuration and a current analysis, and stops with instructions if something is missing; sends coverage and results of every test type and ruff findings to SonarQube; collects quality gate, issues, hotspots, coverage and duplications, and fixes what the user approves. Use when the user mentions SonarQube, also to fix or refactor something that it reports, SonarCloud, Sonar issues, a quality gate or sonar-project.properties, or asks to analyze the project or send test measurements to it.
 license: MIT
 compatibility: Requires the SonarQube MCP server (Docker or its JAR) and a scanner; SonarQube Server 2025.1+, Community Build 25.1+ or Cloud.
 metadata:

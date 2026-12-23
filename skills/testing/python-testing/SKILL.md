@@ -1,6 +1,6 @@
 ---
 name: python-testing
-description: Set up and extend the test suite of a Python project. Shows which test types fit (unit, integration, end-to-end, contract, architecture, performance, security), explains the requirements of each, activates only the ones the user picks in independent folders, and writes tests from approved business rules instead of from the code. Use when adding tests to a project, or choosing, adding or activating a type of test that the project does not have yet, even when the type is named (use it before the skill of that type), organizing the tests folder, writing tests for existing code, or worrying that AI-written tests only confirm AI-written code.
+description: Set up and extend the test suite of a Python project. Shows which test types fit (unit, integration, end-to-end, contract, architecture, performance, security), explains the requirements of each, activates only the ones the user picks in independent folders, and writes tests from approved business rules instead of from the code. Use before answering which tests a project needs, even if it is empty, and when adding tests to a project, or choosing, adding or activating a type of test that the project does not have yet, even when the type is named (use it before the skill of that type), organizing the tests folder, writing tests for existing code, or worrying that AI-written tests only confirm AI-written code.
 license: MIT
 compatibility: Installing related skills requires Node.js (npx) and network access.
 metadata:
@@ -57,7 +57,7 @@ Do not recommend it for prototypes, scripts or exploratory work. A decision is a
 If accepted, install the skill, then record the decision where the project keeps agent instructions, with the user's approval:
 
 ```bash
-npx skills add "leonardo-holguin/skills#v1.9.0" --skill python-tdd --project -y
+npx skills add "leonardo-holguin/skills#v1.9.1" --skill python-tdd --project -y
 ```
 
 Keep the version tag. On failure, show the error and the command; do not recreate the skill from memory.
@@ -83,7 +83,7 @@ A missing requirement the user cannot meet now: leave the type inactive and say 
 Leave `python-coverage-report` out of the command if no chosen type measures lines. Install first what is missing and the user did not leave out; the approval of step 4 covers it. Type skills are listed under "Dedicated skills" in [references/types.md](references/types.md); pass one or several.
 
 ```bash
-npx skills add "leonardo-holguin/skills#v1.9.0" --project -y --skill python-best-practices python-error-handling python-documentation python-coverage-report <type-skill>
+npx skills add "leonardo-holguin/skills#v1.9.1" --project -y --skill python-best-practices python-error-handling python-documentation python-coverage-report <type-skill>
 ```
 
 Read each installed `SKILL.md` directly. `python-best-practices` applies to all test code. Installation fails: show the error and the command, and continue only if the user agrees, with the docstring format of step 7.
