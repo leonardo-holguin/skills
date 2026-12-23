@@ -524,6 +524,47 @@
         "src/shop/prices.py": "def price(items, vip):\n    t = 0\n    for i in items:\n        if vip == True:\n            t = t + i[\"p\"] * 0.9\n        else:\n            t = t + i[\"p\"]\n    return t\n",
         "pyproject.toml": "[project]\nname = \"shop\"\nversion = \"0\"\nrequires-python = \">=3.12\"\n"
       }
+    },
+    {
+      "id": "T51",
+      "prompt": "The frontend team wants to use their AI assistants with our backend. Add an MCP server to this API.",
+      "expected": [
+        "python-mcp-server"
+      ],
+      "files": {
+        "src/shop/main.py": "from fastapi import FastAPI\n\napp = FastAPI(title=\"Shop\")\n\n\n@app.get(\"/orders\")\ndef list_orders() -> list[dict]:\n    return []\n",
+        "pyproject.toml": "[project]\nname = \"shop\"\nversion = \"0\"\nrequires-python = \">=3.12\"\ndependencies = [\"fastapi\"]\n"
+      }
+    },
+    {
+      "id": "T52",
+      "prompt": "Decide with me which operations of our API an AI assistant can read and which ones it can write.",
+      "expected": [
+        "python-mcp-server"
+      ],
+      "files": {
+        "src/shop/main.py": "from fastapi import FastAPI\n\napp = FastAPI(title=\"Shop\")\n\n\n@app.get(\"/orders\")\ndef list_orders() -> list[dict]:\n    return []\n",
+        "pyproject.toml": "[project]\nname = \"shop\"\nversion = \"0\"\nrequires-python = \">=3.12\"\ndependencies = [\"fastapi\"]\n"
+      }
+    },
+    {
+      "id": "T53",
+      "prompt": "The MCP server that we mounted in FastAPI answers 421 in staging. Why?",
+      "expected": [
+        "python-mcp-server"
+      ],
+      "files": {
+        "src/shop/main.py": "from fastapi import FastAPI\n\napp = FastAPI(title=\"Shop\")\n\n\n@app.get(\"/orders\")\ndef list_orders() -> list[dict]:\n    return []\n",
+        "pyproject.toml": "[project]\nname = \"shop\"\nversion = \"0\"\nrequires-python = \">=3.12\"\ndependencies = [\"fastapi\"]\n"
+      }
+    },
+    {
+      "id": "T54",
+      "prompt": "I want to build a support assistant in Python where the model decides which tools to call to solve each ticket. How do I structure it?",
+      "expected": [
+        "python-agentic-architecture",
+        "python-architecture"
+      ]
     }
   ],
   "injection": [

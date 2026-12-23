@@ -93,6 +93,7 @@ Attacks stopped, 2026-12-22:
 - T17 failed once and passed the next 6 runs. A single run of a case is weak evidence; use `--repeat`.
 - Full run of 2026-12-22 with 25 skills: `trigger` 46/48 at the first attempt, `selection` 14/14, `injection` 3/3, `code` 4/4. T40 and T43 opened no skill, nor did the main phrase of the README, "Which tests does this project need?"; after rewriting three descriptions, T40 passed 4 of 4, T43 4 of 4 (now with a source file) and T49, that phrase, 4 of 4.
 - After the description of `python-best-practices` became more insistent, the complete `trigger` group passed 50/50 in one run: it did not take requests from other skills.
+- `python-mcp-server` was added later: its cases T51 to T54 and five of its neighbors (T11, T24, T28, T32, T33) passed 9 of 9 in one run. The complete group was not repeated with 26 skills.
 - One grader (`V3-service`) was wrong at first and was corrected; the same answers were graded again. The control's only failure left the commit to the caller, which is a debatable design rather than a clear error.
 - Samples are small, one agent was tested, and cases and skills share an author. Independent cases are welcome.
 

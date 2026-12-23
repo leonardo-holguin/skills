@@ -1,0 +1,13 @@
+# What AI assistants can do through the MCP server. Owned by the backend team.
+# An operation that is not listed can be read about, but not called.
+
+# Environments where operations with access "write" work.
+write_environments = ["development", "staging"]
+
+# Operations with these tags are not even described.
+hidden_tags = ["internal", "admin"]
+
+# Name of the operation (operationId of the contract) = "read" or "write".
+[operations]
+# list_orders = "read"
+# create_order = "write"

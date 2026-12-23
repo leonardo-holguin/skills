@@ -35,6 +35,7 @@ The example in question 2 matters more than the option chosen: people often call
 - Complexity outweighs size: a small service with intricate rules needs more isolation than a large CRUD.
 - "We need microservices": ask for the independent deployment or scaling need.
 - "We want AI" is not a shape: ask what the model must decide.
+- An MCP server so that the assistants of others use the API is one more entry point, like HTTP: it does not make the system agentic.
 - Cloud provider, Terraform or other IaC, containers and FastAPI do not decide the architecture. Use them to infer entry points and integrations.
 - Contradictory answers (prototype with many teams): point out the conflict and ask which one prevails.
 - Several deployables in one repository: answer per deployable.

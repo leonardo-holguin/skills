@@ -22,6 +22,7 @@ The agent does not open the skill you expected? Name it: *"Use the python-testin
 | Something is slow | "The orders list got slow" | `python-performance-testing` |
 | Fear of data leaks between users | "Check that a customer cannot read the invoices of another" | `python-security-testing` |
 | Tests on each pull request | "Run our tests on every pull request in GitHub" | `python-github-actions` |
+| Frontend uses AI against your API | "Add an MCP server so the frontend team can use AI with our API" | `python-mcp-server` |
 | SonarQube issues | "Check what SonarQube says and fix the important issues" | `python-sonarqube` |
 | Coverage of everything | "Show me the coverage of all the test types" | `python-coverage-report` |
 | Errors and logs | "Review how this service handles errors" | `python-error-handling` |
@@ -95,7 +96,15 @@ It needs the SonarQube MCP server, `sonar-project.properties` and an analysis wi
 
 Never paste the token in the chat: save it in an environment variable.
 
-## Example 6: day to day
+## Example 6: the frontend team works with AI against your backend
+
+> Add an MCP server so the frontend team can use their AI assistants with our API.
+
+`python-mcp-server` lists your operations and asks what can be read, what can be written, where, and what must stay hidden. Your answers go to `mcp_policy.toml`, which you review like code. The assistant reads the generated contract and calls the API with the permissions of each person; in production it does not write unless you decide it.
+
+Before that, `python-contract-testing` keeps the contract correct: the assistant knows only what it says.
+
+## Example 7: day to day
 
 | You say | What happens |
 | --- | --- |
@@ -109,6 +118,7 @@ Never paste the token in the chat: save it in an environment variable.
 | Goal | Skills, in order |
 | --- | --- |
 | New service | `python-project-setup` → `python-architecture` → `python-testing` → `python-github-actions` |
+| API for a frontend that uses AI | `python-architecture` → `python-contract-testing` → `python-security-testing` → `python-mcp-server` |
 | Rescue an old project | `python-testing` (record how it behaves today) → `python-architecture` → changes in phases |
 | Prepare a release | `python-security-testing` → `python-e2e-testing` → `python-performance-testing` |
 | Quality visible to the team | `python-coverage-report` → `python-sonarqube` → `python-github-actions` |

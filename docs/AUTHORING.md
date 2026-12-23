@@ -26,7 +26,7 @@ Everything in the repository is written in English.
 | --- | --- | --- |
 | `skills/architecture/` | `python-architecture` and every `python-<architecture>-architecture` | `python-architecture` |
 | `skills/testing/` | `python-testing`, every `python-<type>-testing`, `python-tdd`, `python-coverage-report` | `python-testing` |
-| `skills/integrations/` | One skill per external service, `python-<service>`; optional | None |
+| `skills/integrations/` | One skill per external service, `python-<service>`, and `python-mcp-server`; optional | None |
 | `skills/general/` | Three base skills for any project, installed by both advisors, and `python-project-setup`, which starts projects | None |
 
 - The blocks are independent: a skill of one never needs the other.

@@ -5,7 +5,7 @@
 
 **Make your AI coding agent build Python projects the same way every time, with an architecture that fits and limits that CI can enforce.**
 
-25 [Agent Skills](https://agentskills.io) in the open `SKILL.md` format, for Claude Code, Codex, Gemini CLI, OpenCode, Cursor, GitHub Copilot and other compatible agents.
+26 [Agent Skills](https://agentskills.io) in the open `SKILL.md` format, for Claude Code, Codex, Gemini CLI, OpenCode, Cursor, GitHub Copilot and other compatible agents.
 
 ## Before and after
 
@@ -155,11 +155,12 @@ Two blocks, each with an advisor that asks, recommends and installs the rest, on
 | [python-tdd](skills/testing/python-tdd/SKILL.md) | Red, green, refactor with the test frozen while the code is written; new projects and legacy code |
 | [python-coverage-report](skills/testing/python-coverage-report/SKILL.md) | One report for all types without mixing their minimums: files nobody tests, largest gaps, changed lines, exclusions; terminal, HTML, GitHub Actions, SonarQube |
 
-### Integrations: only if you use the service
+### Integrations: only if you need them
 
 | Skill | Use it for |
 | --- | --- |
 | [python-github-actions](skills/integrations/python-github-actions/SKILL.md) | **GitHub Actions only.** Workflows built from what the project already has: its commands, test types and existing workflows; fast checks on each pull request, slow tests apart, one required check |
+| [python-mcp-server](skills/integrations/python-mcp-server/SKILL.md) | Lets the AI assistants of the frontend, or another team, read your API contract and call the operations you allow: a policy file decides what can be read and written, and where. FastAPI and MCP SDK 2 |
 | [python-sonarqube](skills/integrations/python-sonarqube/SKILL.md) | Connects the project with SonarQube through its MCP server: checks the setup and stops if it is incomplete, sends the results and coverage of your tests, collects every issue and fixes what you approve |
 
 ### General: every project
