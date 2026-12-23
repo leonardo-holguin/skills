@@ -93,7 +93,7 @@ npx skills add leonardo-holguin/skills --list
 npx skills add leonardo-holguin/skills --skill python-error-handling
 
 # Pin a version
-npx skills add "leonardo-holguin/skills#v1.10.0" --skill python-architecture
+npx skills add "leonardo-holguin/skills#v1.11.0" --skill python-architecture
 
 # Specific agents, globally, without prompts
 npx skills add leonardo-holguin/skills -a claude-code -a codex -g -y

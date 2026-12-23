@@ -88,7 +88,7 @@ No catalog entry fits, or the catalog is empty: say so plainly, describe what th
 Install the chosen architecture skills and the three base skills, also when the user continues without a dedicated architecture. Skip the ones already installed and the ones the user left out. The choice made in step 4 is the approval; run in the project root:
 
 ```bash
-npx skills add "leonardo-holguin/skills#v1.10.0" --project -y --skill <architecture-skill> python-best-practices python-error-handling python-documentation
+npx skills add "leonardo-holguin/skills#v1.11.0" --project -y --skill <architecture-skill> python-best-practices python-error-handling python-documentation
 ```
 
 - Keep the version tag: it matches this catalog. Never replace it with a branch.

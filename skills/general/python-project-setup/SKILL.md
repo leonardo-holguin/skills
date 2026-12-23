@@ -54,7 +54,7 @@ Show the files to create or change, the commands, and this table without the row
 Install the missing ones, in the root of the project:
 
 ```bash
-npx skills add "leonardo-holguin/skills#v1.10.0" --project -y --skill python-best-practices python-error-handling python-documentation python-architecture python-testing python-github-actions
+npx skills add "leonardo-holguin/skills#v1.11.0" --project -y --skill python-best-practices python-error-handling python-documentation python-architecture python-testing python-github-actions
 ```
 
 Keep the version tag and remove what the user left out. It fails: show the error and the command, continue with the base, and list what is pending. Never recreate a skill from memory.

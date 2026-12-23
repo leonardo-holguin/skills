@@ -33,7 +33,7 @@ The agent does not open the skill you expected? Name it: *"Use the python-testin
 
 ```bash
 mkdir bookings && cd bookings
-npx skills add "leonardo-holguin/skills#v1.10.0" --project --skill python-project-setup
+npx skills add "leonardo-holguin/skills#v1.11.0" --project --skill python-project-setup
 ```
 
 > Create a new Python project for a small bookings API.
@@ -55,7 +55,7 @@ You give much better answers with all the data in the first message:
 ## Example 2: tests for a project that has none
 
 ```bash
-npx skills add "leonardo-holguin/skills#v1.10.0" --project --skill python-testing
+npx skills add "leonardo-holguin/skills#v1.11.0" --project --skill python-testing
 ```
 
 > This project has no tests. Which ones does it need?
