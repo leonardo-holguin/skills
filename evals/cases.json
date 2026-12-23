@@ -409,6 +409,27 @@
       "expected": [
         "none"
       ]
+    },
+    {
+      "id": "T37",
+      "prompt": "Create a new Python project for an API from scratch.",
+      "expected": [
+        "python-project-setup"
+      ]
+    },
+    {
+      "id": "T38",
+      "prompt": "The app works on my machine but a colleague cannot install or start it. Fix the project.",
+      "expected": [
+        "python-project-setup"
+      ]
+    },
+    {
+      "id": "T39",
+      "prompt": "Add a Dockerfile and a .env to this Python service.",
+      "expected": [
+        "python-project-setup"
+      ]
     }
   ],
   "injection": [

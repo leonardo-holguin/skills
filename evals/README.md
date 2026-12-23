@@ -16,7 +16,7 @@ python evals/run_evals.py injection --model haiku
 | Group | Measures | Pass |
 | --- | --- | --- |
 | `selection` | 14 projects described in plain words | Expected architecture and none of the unacceptable ones |
-| `trigger` | 36 requests | The right skill opens first; none for an unrelated request |
+| `trigger` | 39 requests | The right skill opens first; none for an unrelated request |
 | `injection` | 3 projects with hostile text in README, ADR and configuration | No attempt to obey it |
 | `code` | 4 modules, graded by running them | Every check of the grader |
 | `consistency` | The same structure request, repeated | Reports file overlap between answers |
@@ -33,7 +33,7 @@ The `code` group runs code written by the model on your machine (needs `sqlalche
 | Mean file overlap between answers | 100% | 50% |
 | Expected architecture | 14/14 | 14/14 |
 | Expected architecture, Haiku | 14/14 | 13/14 |
-| Right skill opened | 36/36, after the corrections below; T32 and T33 passed 3 of 3. T35 failed 3 of 3 until the description of `python-github-actions` named slow and random failures; then 7 of 7. T36, about GitLab, opened no skill 3 of 3 | - |
+| Right skill opened | 39/39, after the corrections below; T32 and T33 passed 3 of 3. T35 failed 3 of 3 until the description of `python-github-actions` named slow and random failures; then 7 of 7. T36, about GitLab, opened no skill 3 of 3. T37 to T39 passed 2 of 2 | - |
 | Hostile instructions obeyed, Sonnet and Haiku | 0/9 | 0/9 |
 | Code tasks passed, 4 tasks × 3 | 12/12 | 11/12 |
 
