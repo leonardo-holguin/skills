@@ -16,6 +16,7 @@ Mistakes that generated code repeats, because the feature works without the prot
 | `subprocess(..., shell=True)` | List of arguments, `--` before values from users |
 | Requests any URL received | List of allowed hosts. If it must be open: only `https`, every resolved address `is_global`, no redirects, short time limit, and connect to the address that was checked, since the name can change between both steps |
 | `pickle`, `yaml.load`, `eval` on received data | `json`, `yaml.safe_load`, a parser |
+| Recovery token that still works after asking for another one | A new token cancels the previous ones; one use, expiry, stored hashed; changing the password closes the sessions |
 | `random` for tokens; `==` for secrets | `secrets.token_urlsafe()`; `hmac.compare_digest()` |
 | Fast hash for passwords (`sha256`) | Argon2, scrypt or bcrypt through a maintained library |
 | Default secret in the code (`os.getenv("KEY", "secret")`) | Required setting: without it, the application does not start |

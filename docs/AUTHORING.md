@@ -35,6 +35,11 @@ Everything in the repository is written in English.
 - An integration checks its requirements first and stops with instructions if one fails; it never handles credentials in the chat or the repository, and asks before writing to the service.
 - A new block needs an advisor and at least three skills, except `integrations`; add it to `BLOCKS` in the validator.
 
+## Activation
+
+- A skill does not open just because it is installed. The three entry skills offer a line for the project's agent instructions; keep it identical in all of them.
+- What must always be applied goes in the `SKILL.md`, not in a reference: agents that open the skill often skip the link.
+
 ## Consistency between skills
 
 Several skills end up in the same project, so their templates must fit together:

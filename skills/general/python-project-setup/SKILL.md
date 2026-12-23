@@ -54,7 +54,7 @@ Show the files to create or change, the commands, and this table without the row
 Install the missing ones, in the root of the project:
 
 ```bash
-npx skills add "leonardo-holguin/skills#v1.9.1" --project -y --skill python-best-practices python-error-handling python-documentation python-architecture python-testing python-github-actions
+npx skills add "leonardo-holguin/skills#v1.10.0" --project -y --skill python-best-practices python-error-handling python-documentation python-architecture python-testing python-github-actions
 ```
 
 Keep the version tag and remove what the user left out. It fails: show the error and the command, continue with the base, and list what is pending. Never recreate a skill from memory.
@@ -80,6 +80,12 @@ Read `python-best-practices` and apply its configuration, with its `pre-commit`.
 ```
 
 The code written here follows `python-error-handling` and `python-documentation`.
+
+**Activation line.** Without it, agents often write code without opening the installed skills. If the project's agent instructions (`AGENTS.md`, `CLAUDE.md`; none: the file that the current agent reads) do not have it, show it and ask to add it, without changing the rest:
+
+```markdown
+Before writing or changing Python code, use the `python-best-practices` skill and follow it.
+```
 
 ## 6. Hand over
 

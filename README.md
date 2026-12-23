@@ -44,6 +44,24 @@ An agent that reads the code tends to write tests that agree with it. Bugs caugh
 
 `python-testing` works from approved rules and hides the implementation from the author of critical tests. [Method and limits](evals/README.md#bias-experiment).
 
+### Safer code from requests that do not mention security
+
+Four ordinary requests (webhooks, password recovery, avatar from a URL, file download), then attacked automatically. Attacks stopped, 12 sessions per cell:
+
+| | Small model (Haiku 5.5) | Large model (Sonnet 5.6) |
+| --- | --- | --- |
+| Without skills | 55/69 | 69/69 |
+| Skills installed | 60/69 | - |
+| Skills and one line in `AGENTS.md` / `CLAUDE.md` | **69/69** | 69/69 |
+
+Installing is not enough: agents rarely open a skill for an ordinary request. Add the line (the entry skills offer it):
+
+```markdown
+Before writing or changing Python code, use the `python-best-practices` skill and follow it.
+```
+
+The large model did not need it in these cases, and each session cost about twice as much. [Method and limits](evals/README.md#security-experiment).
+
 ## Quick start
 
 ```bash
@@ -75,7 +93,7 @@ npx skills add leonardo-holguin/skills --list
 npx skills add leonardo-holguin/skills --skill python-error-handling
 
 # Pin a version
-npx skills add "leonardo-holguin/skills#v1.9.1" --skill python-architecture
+npx skills add "leonardo-holguin/skills#v1.10.0" --skill python-architecture
 
 # Specific agents, globally, without prompts
 npx skills add leonardo-holguin/skills -a claude-code -a codex -g -y

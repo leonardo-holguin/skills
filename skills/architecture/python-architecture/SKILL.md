@@ -88,7 +88,7 @@ No catalog entry fits, or the catalog is empty: say so plainly, describe what th
 Install the chosen architecture skills and the three base skills, also when the user continues without a dedicated architecture. Skip the ones already installed and the ones the user left out. The choice made in step 4 is the approval; run in the project root:
 
 ```bash
-npx skills add "leonardo-holguin/skills#v1.9.1" --project -y --skill <architecture-skill> python-best-practices python-error-handling python-documentation
+npx skills add "leonardo-holguin/skills#v1.10.0" --project -y --skill <architecture-skill> python-best-practices python-error-handling python-documentation
 ```
 
 - Keep the version tag: it matches this catalog. Never replace it with a branch.
@@ -97,6 +97,12 @@ npx skills add "leonardo-holguin/skills#v1.9.1" --project -y --skill <architectu
 - Add `--agent <agent>` if the current agent is known.
 - Verify with `npx skills list`. On failure, show the error and the command to run manually; never recreate the skill's content from memory.
 - Read the `SKILL.md` of the architecture directly, and those of the base skills when their topic comes up; the agent may not discover them until the next session.
+
+**Activation line.** Without it, agents often write code without opening the installed skills. If the project's agent instructions (`AGENTS.md`, `CLAUDE.md`; none: the file that the current agent reads) do not have it, show it and ask to add it, without changing the rest:
+
+```markdown
+Before writing or changing Python code, use the `python-best-practices` skill and follow it.
+```
 
 ### 6. Record the decision
 

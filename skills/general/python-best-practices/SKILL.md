@@ -1,6 +1,6 @@
 ---
 name: python-best-practices
-description: Python best practices for writing and reviewing code - SOLID, DRY, KISS, YAGNI, PEP 8, PEP 20, PEP 257 docstrings, modern typing, Pythonic idioms, and strict tooling with ruff, ty and pre-commit. Use when writing, refactoring or reviewing any Python code, or setting up Python linting, formatting or type checking.
+description: Rules for all Python code - secure handling of input, users, files and URLs, typing, design principles, Pythonic idioms, docstrings, and strict tooling with ruff, ty and pre-commit. Always use before writing, changing or reviewing Python code, even for a small endpoint or function and even if the request does not mention quality or security, and when setting up linting, formatting or type checking.
 license: MIT
 metadata:
   scope: agnostic
@@ -112,6 +112,13 @@ def transfer(source: Account, target: Account, amount: Decimal) -> Receipt:
 
 ## Security
 
+The feature works without these protections, so nobody notices that they are missing. Apply them even if the request does not mention them, and say so in the answer.
+
+- **Request to a URL that comes from a user** (webhook, image, import): only `http` or `https`; resolve the host and reject it if any address is not `ipaddress.ip_address(address).is_global`; no redirects; timeout and size limit. Check right before each request, not only when saving.
+- **Resource by identifier:** load it together with its owner; of another user, 404 as if it did not exist. User, role and tenant come from the session, never from the request.
+- **Update:** an input model with only the editable fields. Answer with an output model, never the stored object.
+- **Path from a user:** `path = (root / name).resolve()` and `path.is_relative_to(root)`.
+- **Recovery or invitation token:** `secrets.token_urlsafe()`, stored hashed, with expiry and one use. A new one cancels the previous ones; changing the password closes the sessions. Same answer if the account does not exist.
 - Never use `eval`, `exec`, or `pickle`/`marshal` on untrusted data.
 - `subprocess` with argument lists, never `shell=True`.
 - Secrets from environment or secret managers, never hardcoded or logged.

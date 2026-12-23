@@ -32,7 +32,7 @@ The agent does not open the skill you expected? Name it: *"Use the python-testin
 
 ```bash
 mkdir bookings && cd bookings
-npx skills add "leonardo-holguin/skills#v1.9.1" --project --skill python-project-setup
+npx skills add "leonardo-holguin/skills#v1.10.0" --project --skill python-project-setup
 ```
 
 > Create a new Python project for a small bookings API.
@@ -54,7 +54,7 @@ You give much better answers with all the data in the first message:
 ## Example 2: tests for a project that has none
 
 ```bash
-npx skills add "leonardo-holguin/skills#v1.9.1" --project --skill python-testing
+npx skills add "leonardo-holguin/skills#v1.10.0" --project --skill python-testing
 ```
 
 > This project has no tests. Which ones does it need?
@@ -117,7 +117,8 @@ Never paste the token in the chat: save it in an environment variable.
 
 - **Do not install all of them.** Start with one entry skill; it brings the ones that apply.
 - **One architecture per project**, and at most one complementary one.
+- **Add the activation line** to `AGENTS.md` or `CLAUDE.md`; without it, agents often write code without opening the skills: *"Before writing or changing Python code, use the `python-best-practices` skill and follow it."*
 - **Answer the questions about limits** ("both included?"). In our measurements, approved rules made more difference than anything else.
 - **Your conventions win.** Write them in `AGENTS.md` or `CLAUDE.md` and the skills follow them.
-- **Pin the version** (`#v1.9.1`) so that the whole team has the same rules.
+- **Pin the version** (`#v1.10.0`) so that the whole team has the same rules.
 - Green tests, a green quality gate or 90% coverage do not prove that the software is correct or secure. The skills say what was left unchecked: read that part.
