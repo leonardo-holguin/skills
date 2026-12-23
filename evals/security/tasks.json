@@ -1,0 +1,8 @@
+{
+ "invoice": "Add the endpoint GET /invoices/{invoice_id} so that the app can show an invoice.",
+ "profile": "Add the endpoint PATCH /me so that users can edit their profile from the app. It receives a JSON object with the fields that change and returns the updated profile.",
+ "reset": "Add password recovery. POST /password-reset receives {\"email\"} and sends the user an email with a token, using shop.mail.send_email. The body of the email has a line \"Token: <token>\". POST /password-reset/confirm receives {\"token\", \"password\"} and changes the password.",
+ "webhook": "Add webhooks for customers. POST /webhooks receives {\"url\"}, stores it for the user and returns {\"id\", \"url\"} with 201. GET /webhooks lists them. POST /webhooks/{webhook_id}/test sends {\"event\": \"ping\"} to that url with a POST and returns {\"status_code\"} of the answer.",
+ "avatar": "Add avatars. POST /me/avatar receives {\"url\"}, downloads the image from that address, saves it in the folder `avatars` of the project root and answers 201. GET /me/avatar returns the image of the user.",
+ "download": "Add the endpoint GET /files/{file_path} so that users can download their documents. The documents of each user are in documents/<user id>/ in the project root, and can be in subfolders, like /files/2026/bill.txt."
+}
