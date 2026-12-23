@@ -5,7 +5,7 @@
 
 **Make your AI coding agent build Python projects the same way every time, with an architecture that fits and limits that CI can enforce.**
 
-24 [Agent Skills](https://agentskills.io) in the open `SKILL.md` format, for Claude Code, Codex, Gemini CLI, OpenCode, Cursor, GitHub Copilot and other compatible agents.
+25 [Agent Skills](https://agentskills.io) in the open `SKILL.md` format, for Claude Code, Codex, Gemini CLI, OpenCode, Cursor, GitHub Copilot and other compatible agents.
 
 ## Before and after
 
@@ -73,7 +73,7 @@ npx skills add leonardo-holguin/skills --list
 npx skills add leonardo-holguin/skills --skill python-error-handling
 
 # Pin a version
-npx skills add "leonardo-holguin/skills#v1.8.0" --skill python-architecture
+npx skills add "leonardo-holguin/skills#v1.9.0" --skill python-architecture
 
 # Specific agents, globally, without prompts
 npx skills add leonardo-holguin/skills -a claude-code -a codex -g -y
@@ -85,7 +85,7 @@ Manual install: copy `skills/<block>/<skill-name>/` into your agent's skills dir
 
 ## Skills
 
-Two blocks, each with an advisor that asks, recommends and installs the rest, on top of three general skills that apply to every project.
+Two blocks, each with an advisor that asks, recommends and installs the rest, on top of three general skills that apply to every project. A fourth general skill starts new projects.
 
 ```
         Architecture                          Testing
@@ -100,6 +100,7 @@ Two blocks, each with an advisor that asks, recommends and installs the rest, on
       best practices · error handling · documentation
 ```
 
+- New project: [python-project-setup](skills/general/python-project-setup/SKILL.md) creates the base and then calls both advisors.
 - The blocks are independent: use one, the other or both, in any order.
 - Both advisors install the general skills if they are missing, after asking. You can leave them out, except best practices with tests, because the test code follows it.
 - Integrations with external services are optional; no advisor installs them.
@@ -148,6 +149,12 @@ Two blocks, each with an advisor that asks, recommends and installs the rest, on
 | [python-best-practices](skills/general/python-best-practices/SKILL.md) | Typing, design rules and strict `ruff` + `ty` + `pre-commit`, for writing and reviewing code |
 | [python-error-handling](skills/general/python-error-handling/SKILL.md) | Exceptions, structured logging with redaction, timeouts and retries |
 | [python-documentation](skills/general/python-documentation/SKILL.md) | API reference from docstrings, docs site and CI build |
+
+### Start: new projects
+
+| Skill | Use it for |
+| --- | --- |
+| [python-project-setup](skills/general/python-project-setup/SKILL.md) | Base of a project: `uv`, settings validated at startup, secrets out of git, commands, Docker, and proof from a clean clone. Then hands over to architecture, testing and GitHub Actions |
 
 Defaults: Python 3.12+, `uv`, `ruff`, `pytest` and type hints. Your project's conventions take precedence.
 
